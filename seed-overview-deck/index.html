@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tromml Seed Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:content-box}
+html,body{height:100%;background:#060d18;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;display:none;isolation:isolate}
+#stage>section.on{display:flex}
+p,li,h1,h2,h3{overflow-wrap:break-word;text-wrap:pretty}
+iframe{position:absolute}
+#nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;font:14px Inter,Arial,sans-serif;color:#8494a7;opacity:.35;transition:opacity .2s}
+#nav:hover{opacity:1}
+#nav button{background:#142237;color:#e8edf3;border:1px solid #cbd5e12e;border-radius:6px;padding:6px 14px;font:inherit;cursor:pointer}
+@media print{html,body{overflow:visible;background:none}#nav{display:none}#stage{position:static;transform:none!important}#stage>section{position:relative;display:flex!important;page-break-after:always}@page{size:1920px 1080px;margin:0}}
+section { padding:128px 128px 160px; background:#0d1a2e; font-family:Inter, Arial, sans-serif; color:#cdd5de; display:flex; flex-direction:column; gap:40px; }
+section.alt { background:#101f35; }
+section.light { background:#ede3d8; color:#3a4656; }
+.eyebrow { font-size:24px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:#b06842; }
+.light .eyebrow { color:#8f5232; }
+h1 { font-family:'Space Grotesk', Arial, sans-serif; font-size:96px; font-weight:700; line-height:1.04; letter-spacing:-2px; color:#f3eee7; }
+h2 { text-wrap:balance; font-family:'Space Grotesk', Arial, sans-serif; font-size:60px; font-weight:700; line-height:1.1; letter-spacing:-1px; color:#f3eee7; }
+.light h2 { color:#0d1a2e; }
+h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:34px; font-weight:700; line-height:1.2; color:#f3eee7; }
+.light h3 { color:#0d1a2e; }
+.body { font-size:32px; line-height:1.4; color:#b9c3cf; }
+.light .body { color:#3a4656; }
+.text { font-size:28px; line-height:1.4; color:#cdd5de; }
+.light .text { color:#3a4656; }
+.source { font-size:24px; line-height:1.35; color:#8494a7; }
+.light .source { color:#5d6878; }
+.row { display:flex; flex-direction:row; gap:20px; }
+.card { flex:1; display:flex; flex-direction:column; gap:12px; padding:34px 34px; background:#142237; border:1px solid #cbd5e12e; border-radius:16px; }
+.card.hot { border:2px solid #b06842; background:#1a2a42; }
+.light .card { background:#f8f4ee; border:1px solid #0d1a2e24; }
+.num { font-family:'Space Grotesk', Arial, sans-serif; font-size:26px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#d08a55; }
+.tag { align-self:flex-start; flex:0 0 auto; font-size:24px; font-weight:600; line-height:1.3; padding:4px 16px; border-radius:18px; }
+.tag.live { background:#8f5232; color:#fbf8f4; }
+.tag.pilot { background:#24395a; color:#f3eee7; }
+.tag.road { border:2px dashed #8f5232; color:#8f5232; }
+.item { display:flex; flex-direction:row; gap:18px; align-items:flex-start; }
+.chip { font-size:24px; padding:6px 18px; border-radius:20px; border:1px solid #b0684299; color:#e8c9ad; }
+.proof { display:flex; flex-direction:column; gap:6px; padding:24px 32px; background:#16243a; border:1px solid #b0684273; border-radius:16px; }
+.logo { position:absolute; top:40px; right:30px; width:190px; height:120px; object-fit:contain; }
+.pnum { position:absolute; bottom:64px; right:128px; width:200px; text-align:right; font-size:24px; color:#8494a7; }
+.light .pnum { color:#5d6878; }
+.arrow { flex:0 0 auto; align-self:center; font-family:'Space Grotesk', Arial, sans-serif; font-size:60px; font-weight:700; color:#b06842; }
+.button { align-self:flex-start; font-size:28px; font-weight:700; padding:12px 36px; color:#fbf8f4; background:#8f5232; border-radius:28px; }
+@keyframes rise { from { opacity:0; transform:translateY(24px); } }
+.rise { animation:rise .6s ease-out both; }
+.d1 { animation-delay:.15s; } .d2 { animation-delay:.3s; } .d3 { animation-delay:.45s; } .d4 { animation-delay:.6s; } .d5 { animation-delay:.75s; }
+
+.tall .card { padding:52px 40px; }
+
+.foot { position:absolute; bottom:64px; left:128px; width:1400px; font-size:24px; line-height:1.3; color:#8494a7; }
+.shot { object-fit:contain; border-radius:14px; background:#f3f5f8; }
+.bullets { display:flex; flex-direction:column; gap:14px; padding-left:34px; }
+.bullets li { font-size:30px; line-height:1.35; color:#cdd5de; }
+.stat { font-family:'Space Grotesk', Arial, sans-serif; font-size:56px; font-weight:700; line-height:1.05; color:#d08a55; }
+.bar { background:#6f8096; border-radius:10px 10px 0 0; transform-origin:50% 100%; animation:grow .9s ease-out both; }
+.bar.hot { background:#b06842; }
+@keyframes grow { from { transform:scaleY(0); } }
+
+.slot { position:relative; flex:0 0 auto; }
+
+section:not(#cover) .logo { top:64px; right:128px; width:160px; height:100px; }
+.shot.framed { padding:12px; background:#142237; border:1px solid #cbd5e12e; border-radius:18px; box-shadow:0 24px 48px #0006; box-sizing:border-box; }
+section#loop h3, section#how2 h3 { min-height:82px; }
+
+</style></head><body>
+<div id="stage">
+<section id="cover" class="cover" data-transition="fade" style="justify-content:center">
+  <iframe class="rise" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;
+html,body{margin:0;background:transparent;overflow:hidden}
+svg{width:100%;height:100%;display:block}
+.p{animation:p 4.2s ease-in-out infinite}
+@keyframes p{0%{opacity:.25}45%{opacity:1}70%{opacity:1}100%{opacity:.25}}
+.c{animation:c 6s ease-in-out infinite}
+@keyframes c{0%{opacity:.55}50%{opacity:.95}100%{opacity:.55}}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;svg id=&quot;s&quot; viewBox=&quot;0 0 832 760&quot;&gt;&lt;defs&gt;&lt;filter id=&quot;g&quot; x=&quot;-3&quot; y=&quot;-3&quot; width=&quot;7&quot; height=&quot;7&quot;&gt;&lt;feGaussianBlur stdDeviation=&quot;3.2&quot; result=&quot;b&quot;/&gt;&lt;feMerge&gt;&lt;feMergeNode in=&quot;b&quot;/&gt;&lt;feMergeNode in=&quot;SourceGraphic&quot;/&gt;&lt;/feMerge&gt;&lt;/filter&gt;&lt;/defs&gt;&lt;g id=&quot;bg&quot;&gt;&lt;/g&gt;&lt;g id=&quot;sg&quot; filter=&quot;url(#g)&quot;&gt;&lt;/g&gt;&lt;/svg&gt;&lt;script&gt;
+var NS=&#x27;http://www.w3.org/2000/svg&#x27;,bg=document.getElementById(&#x27;bg&#x27;),sg=document.getElementById(&#x27;sg&#x27;),P=14,seed=23;
+function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+var CX=500,CY=380,R=[78,160,246,332],PH=[0.6,2.1,4.0,1.2];
+function dot(par,x,y,r,f,o,cls,dl){var c=document.createElementNS(NS,&#x27;circle&#x27;);c.setAttribute(&#x27;cx&#x27;,x);c.setAttribute(&#x27;cy&#x27;,y);c.setAttribute(&#x27;r&#x27;,r);c.setAttribute(&#x27;fill&#x27;,f);c.setAttribute(&#x27;opacity&#x27;,o);if(cls){c.setAttribute(&#x27;class&#x27;,cls);c.style.animationDelay=dl+&#x27;s&#x27;}par.appendChild(c)}
+var n=0;
+for(var y=P/2;760-y&gt;0;y+=P){for(var x=P/2;832-x&gt;0;x+=P){
+ var dx=x-CX,dy=y-CY,d=Math.sqrt(dx*dx+dy*dy),a=Math.atan2(dy,dx),ring=-1,k;
+ for(k=0;4-k&gt;0;k++){ if(7-Math.abs(d-R[k])&gt;0){ if(Math.cos(a*(k+2)+PH[k])+0.15&gt;0) ring=k; } }
+ var r=rnd(),r2=rnd();
+ if(ring+1){
+  if(r&gt;0.93){ dot(sg,x,y,3.4,&#x27;#b06842&#x27;,1,&#x27;p&#x27;,(r2*4.2).toFixed(2)); n++; }
+  else dot(bg,x,y,1.7,&#x27;#a9b6c6&#x27;,(0.34+0.14*r2).toFixed(2));
+ } else {
+  if(r&gt;0.997){ dot(sg,x,y,2.6,&#x27;#b06842&#x27;,0.7,&#x27;p&#x27;,(r2*4.2).toFixed(2)); } else dot(bg,x,y,1.3,&#x27;#8494a7&#x27;,(0.07+0.10*r2).toFixed(2));
+ }
+}}
+dot(sg,CX,CY,10,&#x27;#8f5232&#x27;,0.9,&#x27;c&#x27;,0);
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" sandbox="allow-scripts" scrolling="no" style="border:0;background:transparent;position:absolute; top:96px; left:968px; width:977.4px; height:833.82px"></iframe>
+  <p class="eyebrow rise">Seed round · Tromml</p>
+  <h1 class="rise d1" style="width:1000px; font-size:92px">Connecting the aftermarket’s information highway.</h1>
+  <p class="body rise d2" style="width:900px" data-fit="shrink">Customer relationship intelligence for the automotive aftermarket designed to connect what sales reps hear every day with the people who can act on it</p>
+  <div class="row rise d4" style="align-items:center; gap:36px; margin-top:24px">
+    <img src="img/b55f35f3a5489a1a047724c0e59065ac.png" alt="Tromml" style="width:174px; height:110px; object-fit:contain">
+    <p class="source">Prepared by Tromml for seed investors<br>Lauren McCullough, CEO · lauren@tromml.com</p>
+  </div>
+  
+</section>
+
+<section id="industry" data-transition="fade">
+<iframe class="rise d2" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Market slide visual&lt;/title&gt;&lt;style&gt;
+html,body{margin:0;background:transparent;overflow:hidden;height:100%}
+body.preview{background:#0d1a2e}
+svg{width:100%;height:100%;display:block;font-family:Inter,-apple-system,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif}
+.lb{fill:#e8edf3;font-size:24px;font-weight:600;letter-spacing:.5px;text-anchor:middle}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;svg id=&quot;s&quot; viewBox=&quot;0 0 1664 480&quot; style=&quot;mask-image:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)&quot;&gt;&lt;/svg&gt;&lt;script&gt;
+// Isometric style taken from the seed deck&#x27;s industry slide (the consolidation scene).
+// Opened on its own it shows on navy; inside a slide it stays transparent. ?embed keeps it transparent. ?still pauses it.
+var Q=location.search;if(Q.indexOf(&#x27;preview&#x27;)&gt;-1||(window.top===window&amp;&amp;Q.indexOf(&#x27;embed&#x27;)&lt;0))document.body.className=&#x27;preview&#x27;;
+const OX=-80,OY=400,HW=26,HH=13,UZ=26;
+const px=(x,y,z)=&gt;[OX+(x-y)*HW,OY+(x+y)*HH-z*UZ];
+const pt=(x,y,z)=&gt;px(x,y,z).join(&#x27;,&#x27;);
+const NAV=[&#x27;#24395a&#x27;,&#x27;#1a2d47&#x27;,&#x27;#142237&#x27;],SAN=[&#x27;#e8edf3&#x27;,&#x27;#cdd5de&#x27;,&#x27;#8494a7&#x27;],COP=[&#x27;#b06842&#x27;,&#x27;#8f5232&#x27;,&#x27;#74422a&#x27;],DRK=[&#x27;#142237&#x27;,&#x27;#0a1626&#x27;,&#x27;#08121f&#x27;],LIT=[&#x27;#e8edf3&#x27;,&#x27;#cdd5de&#x27;,&#x27;#b9c3cf&#x27;];
+const box=(x,y,z,a,b,c,m)=&gt;`&lt;polygon points=&quot;${pt(x,y,z+c)} ${pt(x+a,y,z+c)} ${pt(x+a,y+b,z+c)} ${pt(x,y+b,z+c)}&quot; fill=&quot;${m[0]}&quot;/&gt;&lt;polygon points=&quot;${pt(x,y+b,z)} ${pt(x+a,y+b,z)} ${pt(x+a,y+b,z+c)} ${pt(x,y+b,z+c)}&quot; fill=&quot;${m[1]}&quot;/&gt;&lt;polygon points=&quot;${pt(x+a,y,z)} ${pt(x+a,y+b,z)} ${pt(x+a,y+b,z+c)} ${pt(x+a,y,z+c)}&quot; fill=&quot;${m[2]}&quot;/&gt;`;
+const face=(x,y,z,b,c,col)=&gt;`&lt;polygon points=&quot;${pt(x,y,z)} ${pt(x,y+b,z)} ${pt(x,y+b,z+c)} ${pt(x,y,z+c)}&quot; fill=&quot;${col}&quot;/&gt;`;
+const faceY=(x,y,z,a,c,col)=&gt;`&lt;polygon points=&quot;${pt(x,y,z)} ${pt(x+a,y,z)} ${pt(x+a,y,z+c)} ${pt(x,y,z+c)}&quot; fill=&quot;${col}&quot;/&gt;`;
+const N=7,V=[];for(let i=0;i&lt;N;i++){V.push([i*5,-i*5]);V.push([i*5,-i*5-5])}
+const SP=V.map(([x,y])=&gt;px(x,y,0));
+const up=i=&gt;V[2*i+1];
+const at=i=&gt;{const[gx,gy]=up(i);return[gx-2,gy-7]};
+const smoke=(x,y,z)=&gt;[0,1.3,2.6].map(d=&gt;{const[cx,cy]=px(x,y,z);return `&lt;circle cx=&quot;${cx}&quot; cy=&quot;${cy}&quot; r=&quot;5&quot; fill=&quot;#e8edf3&quot; opacity=&quot;0&quot;&gt;&lt;animate attributeName=&quot;cy&quot; dur=&quot;3.9s&quot; begin=&quot;-${d}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;${cy};${cy-46}&quot;/&gt;&lt;animate attributeName=&quot;r&quot; dur=&quot;3.9s&quot; begin=&quot;-${d}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;4;11&quot;/&gt;&lt;animate attributeName=&quot;opacity&quot; dur=&quot;3.9s&quot; begin=&quot;-${d}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;0;.5;0&quot;/&gt;&lt;/circle&gt;`}).join(&#x27;&#x27;);
+// Component maker: low workshop with three sawtooth sheds and a small stack
+const comp=i=&gt;{const[x,y]=at(i);return box(x,y,0,3,3,1.3,NAV)+face(x+3,y+.5,.4,.7,.6,LIT[0])+face(x+3,y+1.6,.4,.7,.6,LIT[0])+[0,1,2].map(k=&gt;box(x+k,y+.2,1.3,.8,2.6,.45,COP)).join(&#x27;&#x27;)+box(x+2.4,y+2.3,1.3,.4,.4,1.1,SAN)+smoke(x+2.6,y+2.5,2.5)};
+// Manufacturer: big plant with chimney
+const fac=i=&gt;{const[x,y]=at(i);return box(x,y,0,3,3,2,NAV)+face(x+3,y+.4,.5,.6,.8,LIT[0])+face(x+3,y+1.2,.5,.6,.8,LIT[0])+face(x+3,y+2,.5,.6,.8,LIT[0])+box(x,y+1,2,3,1,.7,COP)+box(x+2.2,y+.2,2,.6,.6,2,SAN)+box(x+2.15,y+.15,4,.7,.7,.35,COP)+smoke(x+2.5,y+.5,4.4)};
+// Rep agency: office tower
+const office=i=&gt;{const[x,y]=at(i);let h=box(x+.5,y+.5,0,2,2,4.2,NAV);for(let r=0;r&lt;5;r++)for(let k=0;k&lt;2;k++){h+=face(x+2.5,y+.75+k*.9,.4+r*.75,.5,.45,LIT[2]);h+=faceY(x+.75+k*.9,y+2.5,.4+r*.75,.5,.45,LIT[2])}return h+box(x+.9,y+.9,4.2,1.2,1.2,.35,COP)};
+// Distributor: warehouse with loading dock and pallets
+const wh=i=&gt;{const[x,y]=at(i);return box(x,y,0,3,3,1.6,SAN)+face(x+3,y+.8,0,1.4,1.1,DRK[2])+box(x-.2,y-.2,1.6,3.4,3.4,.3,NAV)+box(x+1,y+1,1.9,1,1,.45,COP)+box(x+3.4,y+2.3,0,.6,.6,.6,COP)+box(x+3.4,y+3,0,.6,.6,.6,COP)+box(x+3.4,y+2.3,.6,.6,.6,.6,COP)};
+// Parts store: storefront with awning
+const shop=i=&gt;{const[x,y]=at(i);return box(x,y,0,3,3,1.5,NAV)+face(x+3,y+.6,0,1.8,1.05,DRK[2])+box(x+3,y+.4,1.05,.5,2.2,.18,COP)+box(x-.1,y-.1,1.5,3.2,3.2,.25,SAN)+box(x+3.5,y+1.1,0,.9,.5,.35,SAN)+box(x+3.7,y+1.15,.35,.45,.4,.22,NAV)};
+// Repair shop: two-bay garage, one car on a lift
+const garage=i=&gt;{const[x,y]=at(i);return box(x,y,0,3,3.2,1.7,SAN)+face(x+3,y+.3,0,1.2,1.25,DRK[1])+face(x+3,y+1.8,0,1.2,1.25,DRK[1])+[.25,.55,.85].map(z=&gt;face(x+3.01,y+1.8,z,1.2,.06,NAV[0])).join(&#x27;&#x27;)+box(x-.1,y-.1,1.7,3.2,3.4,.25,NAV)+box(x+.6,y+.8,1.95,1.8,.5,.5,COP)+box(x+3.3,y+.45,.5,.9,.9,.3,COP)+box(x+3.4,y+.6,.8,.6,.6,.25,SAN)};
+// small grey database beside each company: one per company, none connected
+const db=i=&gt;{const[gx,gy]=up(i),[cx,cy]=px(gx-1.7,gy-2.6,0),t=cy-30;return `&lt;g transform=&quot;translate(${cx},${t})&quot;&gt;&lt;path d=&quot;M-11 0V22A11 5.5 0 0 0 11 22V0&quot; fill=&quot;#142237&quot; stroke=&quot;#6f8096&quot; stroke-width=&quot;2&quot;/&gt;&lt;path d=&quot;M-11 11A11 5.5 0 0 0 11 11&quot; fill=&quot;none&quot; stroke=&quot;#6f8096&quot; stroke-width=&quot;2&quot;/&gt;&lt;ellipse cx=&quot;0&quot; cy=&quot;0&quot; rx=&quot;11&quot; ry=&quot;5.5&quot; fill=&quot;#1a2d47&quot; stroke=&quot;#6f8096&quot; stroke-width=&quot;2&quot;/&gt;&lt;/g&gt;`};
+const trA=box(-.9,-.4,.12,1.3,.8,.8,SAN)+box(.4,-.4,.12,.5,.8,.7,COP),trB=box(-.4,-.9,.12,.8,1.3,.8,SAN)+box(-.4,-1.4,.12,.8,.5,.7,COP);
+const vnA=box(-.5,-.35,.1,1,.7,.6,COP),vnB=box(-.35,-.5,.1,.7,1,.6,COP);
+const crA=box(-.5,-.3,.08,1,.6,.35,SAN)+box(-.2,-.25,.43,.45,.5,.25,NAV),crB=box(-.3,-.5,.08,.6,1,.35,SAN)+box(-.25,-.2,.43,.5,.45,.25,NAV);
+const pp=(x,y,t,hm)=&gt;box(x,y,0,.6,.6,.5,DRK)+box(x,y,.5,.6,.6,.6,t)+box(x+.1,y+.1,1.1,.4,.4,.4,hm);
+const arm=(x,y,t)=&gt;box(x+.23,y,.75,.14,.3,.15,t);
+const bubble=(fill,dot)=&gt;`&lt;polygon points=&quot;-3,8 3,8 0,13&quot; fill=&quot;${fill}&quot;/&gt;&lt;rect x=&quot;-17&quot; y=&quot;-9&quot; width=&quot;34&quot; height=&quot;18&quot; rx=&quot;9&quot; fill=&quot;${fill}&quot;/&gt;${[-8,0,8].map(c=&gt;`&lt;circle cx=&quot;${c}&quot; cy=&quot;0&quot; r=&quot;2.4&quot; fill=&quot;${dot}&quot;/&gt;`).join(&#x27;&#x27;)}`;
+// two people talking in front of each company
+const pair=(i,k)=&gt;{const[gx,gy]=up(i),x=gx+.4,y=gy-3.3,[bx,by]=px(x+.3,y+.9,2.5),d=(k*1.1).toFixed(1);
+return pp(x,y,COP,k%2?LIT:SAN)+arm(x,y+.6,COP)+arm(x,y+.9,NAV)+pp(x,y+1.2,NAV,k%2?SAN:LIT)+`&lt;g transform=&quot;translate(${bx},${by})&quot; opacity=&quot;0&quot;&gt;&lt;animate attributeName=&quot;opacity&quot; dur=&quot;4.4s&quot; begin=&quot;-${d}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;0;.8;.8;0;0&quot; keyTimes=&quot;0;.15;.55;.75;1&quot;/&gt;${bubble(&#x27;#e8edf3&#x27;,&#x27;#1a2d47&#x27;)}&lt;/g&gt;`};
+const seg=(a,b)=&gt;{const n=b-a;let path=&#x27;M&#x27;+SP.slice(a,b+1).map(p=&gt;p.join(&#x27;,&#x27;)).join(&#x27; L&#x27;),kt=[],va=[],vb=[];for(let k=0;k&lt;=n;k++){kt.push((k/n).toFixed(3));va.push(k%2==0?1:0);vb.push(k%2==0?0:1)}va[n]=va[n-1];vb[n]=vb[n-1];return{path,kt:kt.join(&#x27;;&#x27;),va:va.join(&#x27;;&#x27;),vb:vb.join(&#x27;;&#x27;)}};
+const veh=(a,b,gA,gB,dur,beg)=&gt;{const s=seg(a,b);return `&lt;g&gt;&lt;animateMotion dur=&quot;${dur}s&quot; begin=&quot;${beg}s&quot; repeatCount=&quot;indefinite&quot; path=&quot;${s.path}&quot;/&gt;&lt;animate attributeName=&quot;opacity&quot; dur=&quot;${dur}s&quot; begin=&quot;${beg}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;0;1;1;0&quot; keyTimes=&quot;0;.06;.94;1&quot;/&gt;&lt;g transform=&quot;translate(${-OX},${-OY})&quot;&gt;${gA}&lt;animate attributeName=&quot;opacity&quot; dur=&quot;${dur}s&quot; begin=&quot;${beg}s&quot; repeatCount=&quot;indefinite&quot; calcMode=&quot;discrete&quot; values=&quot;${s.va}&quot; keyTimes=&quot;${s.kt}&quot;/&gt;&lt;/g&gt;&lt;g transform=&quot;translate(${-OX},${-OY})&quot;&gt;${gB}&lt;animate attributeName=&quot;opacity&quot; dur=&quot;${dur}s&quot; begin=&quot;${beg}s&quot; repeatCount=&quot;indefinite&quot; calcMode=&quot;discrete&quot; values=&quot;${s.vb}&quot; keyTimes=&quot;${s.kt}&quot;/&gt;&lt;/g&gt;&lt;/g&gt;`};
+// a pair of reps walking the road, stopping to talk at every company (rev = walking upstream)
+const walker=(dur,beg,rev,shirt)=&gt;{const p=&#x27;M&#x27;+SP.slice(1,12).map(q=&gt;q[0]+&#x27;,&#x27;+(q[1]+18)).join(&#x27; L&#x27;),H=.07,M=(1-6*H)/5;let kt=[],kp=[],bv=[];let t=0;
+ for(let s=0;s&lt;6;s++){const f=rev?1-s/5:s/5;kt.push(t);kp.push(f);bv.push(1);t+=H;kt.push(t);kp.push(f);bv.push(s&lt;5?0:1);t+=M}
+ kt[kt.length-1]=1;const KT=kt.map(v=&gt;v.toFixed(4)).join(&#x27;;&#x27;);
+ return `&lt;g&gt;&lt;animateMotion dur=&quot;${dur}s&quot; begin=&quot;${beg}s&quot; repeatCount=&quot;indefinite&quot; calcMode=&quot;linear&quot; keyPoints=&quot;${kp.map(v=&gt;v.toFixed(3)).join(&#x27;;&#x27;)}&quot; keyTimes=&quot;${KT}&quot; path=&quot;${p}&quot;/&gt;&lt;animate attributeName=&quot;opacity&quot; dur=&quot;${dur}s&quot; begin=&quot;${beg}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;0;1;1;0&quot; keyTimes=&quot;0;.03;.97;1&quot;/&gt;&lt;g transform=&quot;translate(${-OX},${-OY})&quot;&gt;${pp(-.9,-.3,shirt,LIT)+pp(.1,-.3,shirt,SAN)+box(.75,0,.25,.3,.14,.32,NAV)}&lt;animateTransform attributeName=&quot;transform&quot; type=&quot;translate&quot; additive=&quot;sum&quot; dur=&quot;.6s&quot; repeatCount=&quot;indefinite&quot; values=&quot;0,0;0,-2;0,0&quot;/&gt;&lt;/g&gt;&lt;g transform=&quot;translate(34,-52)&quot; opacity=&quot;0&quot;&gt;&lt;animate attributeName=&quot;opacity&quot; dur=&quot;${dur}s&quot; begin=&quot;${beg}s&quot; repeatCount=&quot;indefinite&quot; calcMode=&quot;discrete&quot; values=&quot;${bv.join(&#x27;;&#x27;)}&quot; keyTimes=&quot;${KT}&quot;/&gt;${bubble(&#x27;#b06842&#x27;,&#x27;#1a2d47&#x27;)}&lt;/g&gt;&lt;/g&gt;`};
+let h=`&lt;defs&gt;&lt;clipPath id=&quot;cp&quot;&gt;&lt;rect x=&quot;0&quot; y=&quot;140&quot; width=&quot;1664&quot; height=&quot;330&quot;/&gt;&lt;/clipPath&gt;&lt;/defs&gt;`;
+h+=`&lt;rect x=&quot;0&quot; y=&quot;470&quot; width=&quot;1664&quot; height=&quot;10&quot; fill=&quot;#08121f&quot;/&gt;&lt;rect x=&quot;0&quot; y=&quot;140&quot; width=&quot;1664&quot; height=&quot;330&quot; fill=&quot;#112036&quot;/&gt;&lt;g clip-path=&quot;url(#cp)&quot; stroke=&quot;#e8edf3&quot; stroke-opacity=&quot;.05&quot; stroke-width=&quot;1&quot;&gt;`;
+for(let i=-6;i&lt;60;i++){const x=i*104-400;h+=`&lt;path d=&quot;M${x} 140l700 350&quot;/&gt;&lt;path d=&quot;M${x+700} 140l-700 350&quot;/&gt;`}
+h+=&#x27;&lt;/g&gt;&#x27;;
+const road=&#x27;M&#x27;+SP.map(p=&gt;p.join(&#x27;,&#x27;)).join(&#x27; L&#x27;);
+h+=`&lt;path d=&quot;${road}&quot; fill=&quot;none&quot; stroke=&quot;#1a2d47&quot; stroke-width=&quot;30&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;${road}&quot; fill=&quot;none&quot; stroke=&quot;#e8edf3&quot; stroke-opacity=&quot;.45&quot; stroke-width=&quot;2&quot; stroke-dasharray=&quot;12 14&quot; stroke-linejoin=&quot;round&quot;/&gt;`;
+const NAMES=[&#x27;Component maker&#x27;,&#x27;Manufacturer&#x27;,&#x27;Rep agency&#x27;,&#x27;Distributor&#x27;,&#x27;Parts store&#x27;,&#x27;Repair shop&#x27;],B=[comp,fac,office,wh,shop,garage];
+NAMES.forEach((t,i)=&gt;{const[gx,gy]=up(i);h+=`&lt;text class=&quot;lb&quot; x=&quot;${px(gx-.5,gy-5.5,0)[0]}&quot; y=&quot;62&quot;&gt;${t}&lt;/text&gt;`});
+h+=veh(0,13,trA,trB,22,-3)+veh(1,13,vnA,vnB,18,-11)+veh(0,9,crA,crB,13,-7);
+B.forEach((f,i)=&gt;{h+=db(i)+f(i)+pair(i,i)});
+h+=walker(26,0,false,COP)+walker(26,-13,true,NAV);
+document.getElementById(&#x27;s&#x27;).innerHTML=h;
+if(Q.indexOf(&#x27;still&#x27;)&gt;-1)document.getElementById(&#x27;s&#x27;).pauseAnimations();
+const TM=Q.match(/[?&amp;]t=([\d.]+)/);if(TM){const s=document.getElementById(&#x27;s&#x27;);s.setCurrentTime(+TM[1]);s.pauseAnimations()}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+" sandbox="allow-scripts" scrolling="no" style="border:0;background:transparent;position:absolute; top:392px; left:198px; width:1525px; height:440px"></iframe>
+<p class="eyebrow rise">The market</p>
+<h2 class="rise d1">In the $600 billion US aftermarket, a single part can pass through five or six companies before it’s installed.</h2>
+<div style="height:450px; flex:0 0 auto"></div>
+<p class="body rise d3" style="color:#e8edf3">A supplier knows what it shipped, a distributor knows what it sold, but only the reps know why.</p>
+<img class="logo" src="img/b55f35f3a5489a1a047724c0e59065ac.png" alt="Tromml">
+<p class="foot">Auto Care Association, total US aftermarket forecast, June 11, 2026 ($599.7B in 2026, up 5.4%).</p>
+<p class="pnum">2 / 13</p>
+
+</section>
+
+<section id="problem" class="alt" data-transition="fade">
+<iframe class="rise d2" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Disconnect visual&lt;/title&gt;&lt;style&gt;
+html,body{margin:0;background:transparent;overflow:hidden;height:100%}
+body.preview{background:#0d1a2e}
+svg{width:100%;height:100%;display:block;font-family:Inter,-apple-system,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif}
+.lb{fill:#e8edf3;font-size:22px;font-weight:600;letter-spacing:.3px;text-anchor:middle}
+.lbg{fill:#8494a7;font-size:20px;font-weight:600;letter-spacing:.3px;text-anchor:middle}
+.cd{fill:#0d1a2e;font-size:16px;font-weight:600;text-anchor:middle}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;svg id=&quot;s&quot; viewBox=&quot;0 0 1100 1000&quot;&gt;&lt;/svg&gt;&lt;script&gt;
+// Disconnect visual, CRM version, drawn in the style of the market slide network visual.
+// Each part maps to one point on the slide:
+//  - Rep visits: reps skip the CRM, so this line bleeds the most
+//  - Store and tech lines: calls go into call recordings that connect to nothing
+//  - Email and texts: action items stay there, so this line bleeds too
+//  - Partners: a thin line that carries very little
+//  - Owners: among the people who need to know, and nothing reaches them
+// The CRM&#x27;s outlet is broken; now and then one insight crosses to the right person.
+// The card lines are illustrative examples written for the visual, not customer quotes.
+// Opened on its own it shows on navy; ?embed keeps it transparent. ?still pauses it. ?t=9 shows second 9.
+var Q=location.search;if(Q.indexOf(&#x27;preview&#x27;)&gt;-1||(window.top===window&amp;&amp;Q.indexOf(&#x27;embed&#x27;)&lt;0))document.body.className=&#x27;preview&#x27;;
+const HW=20,HH=10,UZ=20;let CX=0,CY=0;
+const px=(x,y,z)=&gt;[CX+(x-y)*HW,CY+(x+y)*HH-z*UZ];
+const pt=(x,y,z)=&gt;px(x,y,z).map(v=&gt;v.toFixed(1)).join(&#x27;,&#x27;);
+const OL=&#x27;stroke=&quot;#08121f&quot; stroke-width=&quot;1.4&quot; stroke-linejoin=&quot;round&quot;&#x27;;
+const NAV=[&#x27;#2a4166&#x27;,&#x27;#1e3250&#x27;,&#x27;#162741&#x27;],SAN=[&#x27;#e8edf3&#x27;,&#x27;#c3ccd7&#x27;,&#x27;#98a5b5&#x27;],COP=[&#x27;#c27a50&#x27;,&#x27;#a0603c&#x27;,&#x27;#7f4a2e&#x27;],GRY=[&#x27;#5d6d82&#x27;,&#x27;#47566a&#x27;,&#x27;#384557&#x27;];
+const box=(x,y,z,a,b,c,m)=&gt;`&lt;polygon points=&quot;${pt(x,y,z+c)} ${pt(x+a,y,z+c)} ${pt(x+a,y+b,z+c)} ${pt(x,y+b,z+c)}&quot; fill=&quot;${m[0]}&quot; ${OL}/&gt;&lt;polygon points=&quot;${pt(x,y+b,z)} ${pt(x+a,y+b,z)} ${pt(x+a,y+b,z+c)} ${pt(x,y+b,z+c)}&quot; fill=&quot;${m[1]}&quot; ${OL}/&gt;&lt;polygon points=&quot;${pt(x+a,y,z)} ${pt(x+a,y+b,z)} ${pt(x+a,y+b,z+c)} ${pt(x+a,y,z+c)}&quot; fill=&quot;${m[2]}&quot; ${OL}/&gt;`;
+const faceY=(x,y,z,a,c,col)=&gt;`&lt;polygon points=&quot;${pt(x,y,z)} ${pt(x+a,y,z)} ${pt(x+a,y,z+c)} ${pt(x,y,z+c)}&quot; fill=&quot;${col}&quot; ${OL}/&gt;`;
+const tile=s=&gt;`&lt;polygon points=&quot;${pt(-s,-s,0)} ${pt(s,-s,0)} ${pt(s,s,0)} ${pt(-s,s,0)}&quot; fill=&quot;#1a2d47&quot; stroke=&quot;#e8edf3&quot; stroke-opacity=&quot;.28&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;polygon points=&quot;${pt(-s,s,0)} ${pt(s,s,0)} ${pt(s,s,-.5)} ${pt(-s,s,-.5)}&quot; fill=&quot;#122038&quot;/&gt;&lt;polygon points=&quot;${pt(s,-s,0)} ${pt(s,s,0)} ${pt(s,s,-.5)} ${pt(s,-s,-.5)}&quot; fill=&quot;#0c1829&quot;/&gt;`;
+const man=(x,y,shirt,head,extra=&#x27;&#x27;,lit=&#x27;&#x27;)=&gt;{const[a,b]=px(x,y,0);return `&lt;g transform=&quot;translate(${a},${b}) scale(1.15)&quot;&gt;&lt;line x1=&quot;-2.5&quot; y1=&quot;-12&quot; x2=&quot;-2.5&quot; y2=&quot;0&quot; stroke=&quot;#e8edf3&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;line x1=&quot;2.5&quot; y1=&quot;-12&quot; x2=&quot;2.5&quot; y2=&quot;0&quot; stroke=&quot;#e8edf3&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;line x1=&quot;0&quot; y1=&quot;-12&quot; x2=&quot;0&quot; y2=&quot;-27&quot; stroke=&quot;${shirt}&quot; stroke-width=&quot;8&quot; stroke-linecap=&quot;round&quot;&gt;${lit}&lt;/line&gt;&lt;circle cx=&quot;0&quot; cy=&quot;-33&quot; r=&quot;5&quot; fill=&quot;${head}&quot; stroke=&quot;#08121f&quot; stroke-width=&quot;1.2&quot;/&gt;${extra}&lt;/g&gt;`};
+const phone=&#x27;&lt;rect x=&quot;4&quot; y=&quot;-38&quot; width=&quot;4&quot; height=&quot;9&quot; rx=&quot;1&quot; fill=&quot;#c27a50&quot;/&gt;&lt;line x1=&quot;4&quot; y1=&quot;-24&quot; x2=&quot;6&quot; y2=&quot;-33&quot; stroke=&quot;#b06842&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;&#x27;;
+const handheld=&#x27;&lt;rect x=&quot;5&quot; y=&quot;-27&quot; width=&quot;6&quot; height=&quot;10&quot; rx=&quot;1.5&quot; fill=&quot;#e8edf3&quot; stroke=&quot;#08121f&quot; stroke-width=&quot;1&quot;/&gt;&#x27;;
+const B=&#x27;#b06842&#x27;,BL=&#x27;#e0a37c&#x27;,BLU=&#x27;#4a6a96&#x27;,W=&#x27;#e8edf3&#x27;,G=&#x27;#c3ccd7&#x27;,GR=&#x27;#8494a7&#x27;;
+// sources (left)
+const SRC=[
+ {n:&#x27;Rep visits&#x27;,x:140,y:210,d:()=&gt;box(-1.5,-1.1,.1,1.6,1.1,.85,SAN)+box(.1,-1.1,.1,.8,1.1,.65,COP)+man(.7,1,B,W)},
+ {n:&#x27;Email and texts&#x27;,x:140,y:410,d:()=&gt;box(-1.1,-.9,0,2,1.2,.85,NAV)+box(-.7,-.6,.85,1,.7,.06,SAN)+`&lt;polygon points=&quot;${pt(-.7,-.6,.91)} ${pt(-.7,.1,.91)} ${pt(-.7,.1,1.55)} ${pt(-.7,-.6,1.55)}&quot; fill=&quot;#2a4166&quot; ${OL}/&gt;`+man(.8,.9,BLU,G,handheld)},
+ {n:&#x27;Partners&#x27;,x:140,y:610,d:()=&gt;box(-1.4,-1.4,0,2.4,2.2,1.2,SAN)+box(-1.6,-1.6,1.2,2.8,2.6,.25,NAV)+box(1.2,.6,0,.5,.5,.45,COP)+man(1.3,1.5,BLU,G)},
+ {n:&#x27;Store and tech lines&#x27;,x:140,y:820,d:()=&gt;box(-1.2,-1,0,2.4,1.1,.85,NAV)+man(-.4,.8,BLU,G,phone)+man(1,.6,B,W,phone)}
+];
+// the CRM (center) and the call recordings box (below it, connected to nothing)
+const CRM={x:500,y:430},CALLS={x:500,y:820};
+CX=CRM.x;CY=CRM.y;const INL=[px(-1.5,2,2.4),px(-.3,2,1.6),px(.9,2,.8)],OUTP=px(2,-1,2.3);
+CX=CALLS.x;CY=CALLS.y;const CIN=px(-1.1,1.1,.6);
+// people who need to know (right)
+const PX=950,PPL=[{n:&#x27;Sales manager&#x27;,y:140},{n:&#x27;Product&#x27;,y:280},{n:&#x27;Marketing&#x27;,y:420},{n:&#x27;Store operations&#x27;,y:560},{n:&#x27;Finance&#x27;,y:700},{n:&#x27;Owners&#x27;,y:840}];
+const BRK=[720,OUTP[1]];
+const toPerson=k=&gt;`C${BRK[0]+90},${BRK[1]} ${PX-170},${PPL[k].y} ${PX-62},${PPL[k].y}`;
+const pin=i=&gt;{const s=[SRC[i].x+76,SRC[i].y],e=i&lt;3?INL[i]:CIN;return `M${s[0]},${s[1]} C${s[0]+130},${s[1]} ${e[0]-120},${e[1]} ${e[0]},${e[1]}`};
+const dbl=(p,wd=9)=&gt;`&lt;path d=&quot;${p}&quot; fill=&quot;none&quot; stroke=&quot;${B}&quot; stroke-width=&quot;${wd}&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;${p}&quot; fill=&quot;none&quot; stroke=&quot;#0d1a2e&quot; stroke-width=&quot;${wd*.4}&quot; stroke-linecap=&quot;round&quot;/&gt;`;
+let h=&#x27;&#x27;;
+// lines in. Each line into the CRM bleeds: most dots drip off on the way. Partners is thin and carries little.
+const BLEED=[[.2,.35,.5,.62,.75,1],[.28,.45,.58,.7,1,.82],[.4,1],[1,1,1]];
+SRC.forEach((s,i)=&gt;{h+=dbl(pin(i),i==2?5:9);const D=5.5,n=BLEED[i].length;
+ BLEED[i].forEach((f,j)=&gt;{const b=-(j*D/n+i*.4).toFixed(2);
+  if(f&gt;=1)h+=`&lt;circle r=&quot;3.2&quot; fill=&quot;${BL}&quot;&gt;&lt;animateMotion dur=&quot;${D}s&quot; begin=&quot;${b}s&quot; repeatCount=&quot;indefinite&quot; path=&quot;${pin(i)}&quot; calcMode=&quot;spline&quot; keyPoints=&quot;0;1&quot; keyTimes=&quot;0;1&quot; keySplines=&quot;.3 0 .7 1&quot;/&gt;&lt;/circle&gt;`;
+  else h+=`&lt;circle r=&quot;3.2&quot; fill=&quot;${BL}&quot;&gt;&lt;animateMotion dur=&quot;${D}s&quot; begin=&quot;${b}s&quot; repeatCount=&quot;indefinite&quot; path=&quot;${pin(i)}&quot; keyPoints=&quot;0;${f};${f}&quot; keyTimes=&quot;0;${(f*.8).toFixed(2)};1&quot; calcMode=&quot;linear&quot;/&gt;&lt;animateTransform attributeName=&quot;transform&quot; type=&quot;translate&quot; dur=&quot;${D}s&quot; begin=&quot;${b}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;0,0;0,0;0,40;0,40&quot; keyTimes=&quot;0;${(f*.8).toFixed(2)};${(f*.8+.18).toFixed(2)};1&quot;/&gt;&lt;animate attributeName=&quot;opacity&quot; dur=&quot;${D}s&quot; begin=&quot;${b}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;1;1;0;0&quot; keyTimes=&quot;0;${(f*.8).toFixed(2)};${(f*.8+.18).toFixed(2)};1&quot;/&gt;&lt;animate attributeName=&quot;fill&quot; dur=&quot;${D}s&quot; begin=&quot;${b}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;${BL};${BL};${GR};${GR}&quot; keyTimes=&quot;0;${(f*.8).toFixed(2)};${(f*.8+.08).toFixed(2)};1&quot;/&gt;&lt;/circle&gt;`})});
+// outlet: broken a short way out of the CRM
+h+=dbl(`M${OUTP[0]},${OUTP[1]} L${BRK[0]},${BRK[1]}`)+`&lt;path d=&quot;M${BRK[0]+2},${BRK[1]-9} l-6,5 6,4 -5,5 5,4&quot; fill=&quot;none&quot; stroke=&quot;${W}&quot; stroke-width=&quot;1.6&quot; stroke-linejoin=&quot;round&quot;/&gt;`;
+h+=`&lt;circle r=&quot;3.2&quot; fill=&quot;${BL}&quot;&gt;&lt;animateMotion dur=&quot;5s&quot; repeatCount=&quot;indefinite&quot; path=&quot;M${OUTP[0]},${OUTP[1]} L${BRK[0]},${BRK[1]} Q${BRK[0]+14},${BRK[1]} ${BRK[0]+16},${BRK[1]+60}&quot; calcMode=&quot;linear&quot; keyPoints=&quot;0;1;1&quot; keyTimes=&quot;0;.6;1&quot;/&gt;&lt;animate attributeName=&quot;opacity&quot; dur=&quot;5s&quot; repeatCount=&quot;indefinite&quot; values=&quot;1;1;0;0&quot; keyTimes=&quot;0;.4;.6;1&quot;/&gt;&lt;animate attributeName=&quot;fill&quot; dur=&quot;5s&quot; repeatCount=&quot;indefinite&quot; values=&quot;${BL};${BL};${GR};${GR}&quot; keyTimes=&quot;0;.35;.45;1&quot;/&gt;&lt;/circle&gt;`;
+h+=`&lt;g transform=&quot;translate(${BRK[0]+30},${BRK[1]+90})&quot; stroke=&quot;${GR}&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;&gt;&lt;line x1=&quot;-10&quot; y1=&quot;-10&quot; x2=&quot;10&quot; y2=&quot;10&quot;/&gt;&lt;line x1=&quot;10&quot; y1=&quot;-10&quot; x2=&quot;-10&quot; y2=&quot;10&quot;/&gt;&lt;/g&gt;`;
+PPL.forEach((p,k)=&gt;{h+=`&lt;path d=&quot;M${BRK[0]+30},${BRK[1]} ${toPerson(k)}&quot; fill=&quot;none&quot; stroke=&quot;#6f8096&quot; stroke-opacity=&quot;.3&quot; stroke-width=&quot;2&quot; stroke-dasharray=&quot;3 8&quot;/&gt;`});
+// source tiles
+SRC.forEach(s=&gt;{CX=s.x;CY=s.y;h+=tile(2.1)+s.d()});
+// the CRM: a building with a database on the roof
+{CX=CRM.x;CY=CRM.y;h+=tile(3.5)+box(-2,-2,0,4,4,3.2,SAN)+box(-2.15,-2.15,3.2,4.3,4.3,.28,NAV);
+ for(let r=0;r&lt;3;r++)for(let k=0;k&lt;3;k++)if(!(k==1&amp;&amp;r==0))h+=faceY(-1.6+k*1.25,2,.4+r*.95,.75,.5,NAV[1]);
+ const[a,b]=px(0,0,3.48);h+=`&lt;g transform=&quot;translate(${a},${b-34})&quot;&gt;&lt;path d=&quot;M-22 0V26A22 9 0 0 0 22 26V0&quot; fill=&quot;${B}&quot; stroke=&quot;#08121f&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;path d=&quot;M-22 13A22 9 0 0 0 22 13&quot; fill=&quot;none&quot; stroke=&quot;#7f4a2e&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;ellipse cx=&quot;0&quot; cy=&quot;0&quot; rx=&quot;22&quot; ry=&quot;9&quot; fill=&quot;#c27a50&quot; stroke=&quot;#08121f&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;/g&gt;`;
+ INL.forEach(([a,b])=&gt;{h+=`&lt;rect x=&quot;${a-6}&quot; y=&quot;${b-8}&quot; width=&quot;10&quot; height=&quot;16&quot; rx=&quot;2&quot; fill=&quot;${B}&quot; stroke=&quot;#08121f&quot; stroke-width=&quot;1.2&quot;/&gt;`});
+ h+=`&lt;rect x=&quot;${OUTP[0]-4}&quot; y=&quot;${OUTP[1]-8}&quot; width=&quot;10&quot; height=&quot;16&quot; rx=&quot;2&quot; fill=&quot;${B}&quot; stroke=&quot;#08121f&quot; stroke-width=&quot;1.2&quot;/&gt;`}
+// call recordings: a closed grey box, nothing leaves it
+{CX=CALLS.x;CY=CALLS.y;h+=tile(2.1)+box(-1.1,-1.1,0,2.2,2.2,1.3,GRY)+box(-1.2,-1.2,1.3,2.4,2.4,.2,[&#x27;#6f8096&#x27;,&#x27;#5d6d82&#x27;,&#x27;#47566a&#x27;]);
+ const[a,b]=px(1.1,0,.75);h+=`&lt;g transform=&quot;translate(${a+8},${b})&quot;&gt;&lt;rect x=&quot;-7&quot; y=&quot;-2&quot; width=&quot;14&quot; height=&quot;11&quot; rx=&quot;2&quot; fill=&quot;${G}&quot; stroke=&quot;#08121f&quot; stroke-width=&quot;1&quot;/&gt;&lt;path d=&quot;M-4 -2v-4a4 4 0 0 1 8 0v4&quot; fill=&quot;none&quot; stroke=&quot;${G}&quot; stroke-width=&quot;2&quot;/&gt;&lt;/g&gt;`}
+// people: each lights bronze when something reaches them
+const T=32,STEP=4;
+const HEARD=[ // [what the rep heard, source, who needs it, what happens: lost | crm | calls | through]
+ [&#x27;Box doesn’t fit their shelf&#x27;,0,1,&#x27;lost&#x27;],
+ [&#x27;Tech says the bracket doesn’t fit&#x27;,3,1,&#x27;calls&#x27;],
+ [&#x27;They need a quote by Friday&#x27;,1,0,&#x27;lost&#x27;],
+ [&#x27;Buyer is talking to a competitor&#x27;,0,0,&#x27;through&#x27;],
+ [&#x27;Shops never saw the rebate flyer&#x27;,2,2,&#x27;lost&#x27;],
+ [&#x27;Counter can’t find the part number&#x27;,3,3,&#x27;calls&#x27;],
+ [&#x27;New brake pads are squealing&#x27;,0,1,&#x27;crm&#x27;],
+ [&#x27;Deliveries keep showing up late&#x27;,1,3,&#x27;through&#x27;]
+];
+const IN=2.8,OUTA=4,OUTB=7,kt=x=&gt;(x/T).toFixed(4);
+PPL.forEach((p,i)=&gt;{CX=PX;CY=p.y;let lit=&#x27;&#x27;;HEARD.forEach(([t,s,k,f],j)=&gt;{if(k==i&amp;&amp;f==&#x27;through&#x27;){const a=(j*STEP+OUTB)/T,b=a+2.2/T;lit+=`&lt;animate attributeName=&quot;stroke&quot; dur=&quot;${T}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;${BLU};${BLU};${BL};${BL};${BLU};${BLU}&quot; keyTimes=&quot;0;${a.toFixed(4)};${(a+.01).toFixed(4)};${b.toFixed(4)};${(b+.02).toFixed(4)};1&quot;/&gt;`}});
+ h+=tile(1.7)+box(-.8,-1,0,1.6,.8,.7,NAV)+man(.3,.6,BLU,W,&#x27;&#x27;,lit)});
+// labels
+SRC.forEach(s=&gt;{h+=`&lt;text class=&quot;lb&quot; x=&quot;${s.x}&quot; y=&quot;${s.y+68}&quot;&gt;${s.n}&lt;/text&gt;`});
+PPL.forEach(p=&gt;{h+=`&lt;text class=&quot;lb&quot; x=&quot;${PX}&quot; y=&quot;${p.y+56}&quot;&gt;${p.n}&lt;/text&gt;`});
+h+=`&lt;text class=&quot;lb&quot; x=&quot;${CRM.x}&quot; y=&quot;${CRM.y+112}&quot;&gt;CRM&lt;/text&gt;&lt;text class=&quot;lbg&quot; x=&quot;${CALLS.x}&quot; y=&quot;${CALLS.y+70}&quot;&gt;Call recordings&lt;/text&gt;&lt;text class=&quot;lbg&quot; x=&quot;${BRK[0]+30}&quot; y=&quot;${BRK[1]+132}&quot;&gt;Never reaches&lt;/text&gt;&lt;text class=&quot;lbg&quot; x=&quot;${BRK[0]+30}&quot; y=&quot;${BRK[1]+156}&quot;&gt;the right person&lt;/text&gt;`;
+// one thing a rep heard at a time, moving slowly
+const card=(t,w,fill)=&gt;`&lt;rect x=&quot;${-w/2}&quot; y=&quot;-16&quot; width=&quot;${w}&quot; height=&quot;32&quot; rx=&quot;9&quot; fill=&quot;${fill}&quot; stroke=&quot;${B}&quot; stroke-width=&quot;2&quot;/&gt;&lt;rect x=&quot;${-w/2+6}&quot; y=&quot;-8&quot; width=&quot;4&quot; height=&quot;16&quot; rx=&quot;2&quot; fill=&quot;${B}&quot;/&gt;&lt;text class=&quot;cd&quot; x=&quot;4&quot; y=&quot;5&quot;&gt;${t}&lt;/text&gt;`;
+const ease=&#x27;calcMode=&quot;spline&quot; keySplines=&quot;0 0 1 1;.45 0 .55 1;0 0 1 1&quot;&#x27;;
+const late=[];
+HEARD.forEach(([t,s,k,f],j)=&gt;{const beg=(j*STEP-T).toFixed(2),w=t.length*8.6+36,lost=f==&#x27;lost&#x27;;
+ const end=lost?.45:1,tEnd=lost?IN*.55:IN,tFade=tEnd+(lost?1.2:.5);
+ const drop=lost?`&lt;animateTransform attributeName=&quot;transform&quot; type=&quot;translate&quot; dur=&quot;${T}s&quot; begin=&quot;${beg}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;0,0;0,0;0,50;0,50&quot; keyTimes=&quot;0;${kt(tEnd)};${kt(tFade)};1&quot;/&gt;`:&#x27;&#x27;;
+ const grey=lost?`&lt;animate attributeName=&quot;opacity&quot; dur=&quot;${T}s&quot; begin=&quot;${beg}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;1;1;.55;.55&quot; keyTimes=&quot;0;${kt(tEnd-.4)};${kt(tEnd+.2)};1&quot;/&gt;`:&#x27;&#x27;;
+ h+=`&lt;g opacity=&quot;0&quot;&gt;&lt;animateMotion dur=&quot;${T}s&quot; begin=&quot;${beg}s&quot; repeatCount=&quot;indefinite&quot; path=&quot;${pin(s)}&quot; keyPoints=&quot;0;0;${end};${end}&quot; keyTimes=&quot;0;${kt(.4)};${kt(tEnd)};1&quot; ${ease}/&gt;&lt;animate attributeName=&quot;opacity&quot; dur=&quot;${T}s&quot; begin=&quot;${beg}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;0;1;1;0;0&quot; keyTimes=&quot;0;${kt(.4)};${kt(tEnd)};${kt(tFade)};1&quot;/&gt;&lt;g&gt;${drop}&lt;g transform=&quot;translate(${w/2-20},-30)&quot;&gt;${grey}${card(t,w,W)}&lt;/g&gt;&lt;/g&gt;&lt;/g&gt;`;
+ if(f==&#x27;through&#x27;){const p=`M${OUTP[0]},${OUTP[1]} L${BRK[0]},${BRK[1]} L${BRK[0]+30},${BRK[1]} ${toPerson(k)}`;
+  late.push(`&lt;g opacity=&quot;0&quot;&gt;&lt;animateMotion dur=&quot;${T}s&quot; begin=&quot;${beg}s&quot; repeatCount=&quot;indefinite&quot; path=&quot;${p}&quot; keyPoints=&quot;0;0;1;1&quot; keyTimes=&quot;0;${kt(OUTA)};${kt(OUTB)};1&quot; ${ease}/&gt;&lt;animate attributeName=&quot;opacity&quot; dur=&quot;${T}s&quot; begin=&quot;${beg}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;0;0;1;1;0;0&quot; keyTimes=&quot;0;${kt(OUTA)};${kt(OUTA+.4)};${kt(OUTB+.6)};${kt(OUTB+1.2)};1&quot;/&gt;&lt;g transform=&quot;translate(${-w/2-8},-30)&quot;&gt;${card(t,w,BL)}&lt;/g&gt;&lt;/g&gt;`)}});
+h+=late.join(&#x27;&#x27;);
+document.getElementById(&#x27;s&#x27;).innerHTML=h;
+if(Q.indexOf(&#x27;still&#x27;)&gt;-1)document.getElementById(&#x27;s&#x27;).pauseAnimations();
+const TM=Q.match(/[?&amp;]t=([\d.]+)/);if(TM){const s=document.getElementById(&#x27;s&#x27;);s.setCurrentTime(+TM[1]);s.pauseAnimations()}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+" sandbox="allow-scripts" scrolling="no" style="border:0;background:transparent;position:absolute; top:198px; left:1032px; width:760px; height:691px"></iframe>
+<p class="eyebrow rise">The business problem</p>
+<h2 class="rise d1" style="width:880px">But in this relationship-driven industry, critical information still isn’t getting turned into action, and companies can’t put AI to work on knowledge they never captured.</h2>
+<ul class="bullets rise d3" style="width:880px; gap:10px">
+<li>Reps skip CRMs that don’t fit how they work.</li>
+<li>Calls on store and tech lines never get included.</li>
+<li>Action items and priorities live in email and texts.</li>
+<li>Partners share very little of what they learn.</li>
+<li>New private equity owners want visibility these companies can’t give them.</li>
+</ul>
+<img class="logo" src="img/b55f35f3a5489a1a047724c0e59065ac.png" alt="Tromml">
+<p class="pnum">3 / 13</p>
+
+</section>
+
+<section id="sell-build" data-transition="fade">
+<iframe class="rise d2" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Loop visual&lt;/title&gt;&lt;style&gt;
+body.preview{background:#0d1a2e}
+html,body{margin:0;background:transparent;overflow:hidden}
+svg{width:100%;height:100%;display:block;font-family:-apple-system,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif;animation:in 1.2s ease-out}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.lb{fill:#e8edf3;font-size:26px;font-weight:600;letter-spacing:1px;paint-order:stroke;stroke:#142237;stroke-width:8px;stroke-linejoin:round}
+.al{opacity:1;transition:opacity .35s;transform-box:fill-box;transform-origin:center}
+.al.on{opacity:1;animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.5)}65%{transform:scale(1.1)}100%{transform:scale(1)}}
+.gl{opacity:0;transition:opacity .7s}
+.gl.on{opacity:.45}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;svg id=&quot;s&quot; viewBox=&quot;0 0 1664 440&quot; style=&quot;mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#000 94%,#0000 98%);mask-composite:intersect&quot;&gt;&lt;/svg&gt;&lt;script&gt;
+const OX=62,OY=372,HW=22,HH=11,UZ=22;
+const px=(x,y,z)=&gt;[OX+(x-y)*HW,OY+(x+y)*HH-z*UZ];
+const pt=(x,y,z)=&gt;px(x,y,z).join(&#x27;,&#x27;);
+const G=(a,b)=&gt;{const u=(a-OX)/HW,v=(b-OY)/HH;return[(u+v)/2,(v-u)/2]};
+const cn=(a,b,w,d)=&gt;{const[x,y]=G(a,b);return[x-w/2,y-d/2]};
+const NAV=[&#x27;#24395a&#x27;,&#x27;#1a2d47&#x27;,&#x27;#142237&#x27;],SAN=[&#x27;#e8edf3&#x27;,&#x27;#cdd5de&#x27;,&#x27;#8494a7&#x27;],COP=[&#x27;#b06842&#x27;,&#x27;#8f5232&#x27;,&#x27;#74422a&#x27;],DRK=[&#x27;#142237&#x27;,&#x27;#0a1626&#x27;,&#x27;#08121f&#x27;],LIT=[&#x27;#e8edf3&#x27;,&#x27;#cdd5de&#x27;,&#x27;#b9c3cf&#x27;];
+const box=(x,y,z,a,b,c,m)=&gt;`&lt;polygon points=&quot;${pt(x,y,z+c)} ${pt(x+a,y,z+c)} ${pt(x+a,y+b,z+c)} ${pt(x,y+b,z+c)}&quot; fill=&quot;${m[0]}&quot;/&gt;&lt;polygon points=&quot;${pt(x,y+b,z)} ${pt(x+a,y+b,z)} ${pt(x+a,y+b,z+c)} ${pt(x,y+b,z+c)}&quot; fill=&quot;${m[1]}&quot;/&gt;&lt;polygon points=&quot;${pt(x+a,y,z)} ${pt(x+a,y+b,z)} ${pt(x+a,y+b,z+c)} ${pt(x+a,y,z+c)}&quot; fill=&quot;${m[2]}&quot;/&gt;`;
+const face=(x,y,z,b,c,col)=&gt;`&lt;polygon points=&quot;${pt(x,y,z)} ${pt(x,y+b,z)} ${pt(x,y+b,z+c)} ${pt(x,y,z+c)}&quot; fill=&quot;${col}&quot;/&gt;`;
+const fy=(x,y,z,a,c,col,o=1)=&gt;`&lt;polygon points=&quot;${pt(x,y,z)} ${pt(x+a,y,z)} ${pt(x+a,y,z+c)} ${pt(x,y,z+c)}&quot; fill=&quot;${col}&quot; fill-opacity=&quot;${o}&quot;/&gt;`;
+const M=s=&gt;`&lt;g transform=&quot;translate(${-OX},${-OY})&quot;&gt;${s}&lt;/g&gt;`;
+const pp=(x,y,t,hm)=&gt;box(x,y,0,.6,.6,.5,DRK)+box(x,y,.5,.6,.6,.6,t)+box(x+.1,y+.1,1.1,.4,.4,.4,hm);
+const arm=(x,y,t)=&gt;box(x+.23,y,.75,.14,.3,.15,t);
+const shop=(x,y)=&gt;box(x,y,0,3.6,3.2,1.6,NAV)+face(x+3.6,y+.7,0,1.9,1.1,DRK[2])+box(x+3.6,y+.5,1.1,.5,2.3,.18,COP)+box(x-.1,y-.1,1.6,3.8,3.4,.25,SAN);
+const pair=(x,y)=&gt;{const[bx,by]=px(x+.3,y+.9,2.5);return pp(x,y,COP,SAN)+arm(x,y+.6,COP)+arm(x,y+.9,NAV)+pp(x,y+1.2,NAV,LIT)+`&lt;g transform=&quot;translate(${bx},${by})&quot; opacity=&quot;0&quot;&gt;&lt;animate attributeName=&quot;opacity&quot; dur=&quot;4.4s&quot; repeatCount=&quot;indefinite&quot; values=&quot;0;.85;.85;0;0&quot; keyTimes=&quot;0;.15;.55;.75;1&quot;/&gt;&lt;polygon points=&quot;-3,8 3,8 0,13&quot; fill=&quot;#e8edf3&quot;/&gt;&lt;rect x=&quot;-17&quot; y=&quot;-9&quot; width=&quot;34&quot; height=&quot;18&quot; rx=&quot;9&quot; fill=&quot;#e8edf3&quot;/&gt;${[-8,0,8].map(c=&gt;`&lt;circle cx=&quot;${c}&quot; cy=&quot;0&quot; r=&quot;2.4&quot; fill=&quot;#1a2d47&quot;/&gt;`).join(&#x27;&#x27;)}&lt;/g&gt;`};
+const phn=(x,y)=&gt;box(x,y,0,.7,.5,.35,NAV)+box(x+.12,y+.1,.35,.46,.2,.95,DRK)+fy(x+.17,y+.3,.45,.36,.75,COP[0])+fy(x+.24,y+.3,.98,.22,.08,LIT[0])+fy(x+.24,y+.3,.78,.22,.08,LIT[0]);
+const srv=(x,y)=&gt;box(x,y,0,1.4,1.4,2.3,DRK)+[0,1,2,3,4].map(k=&gt;fy(x+.15,y+1.4,.3+k*.42,1.1,.16,NAV[1])+face(x+1.4,y+.15,.3+k*.42,1.1,.16,NAV[2])+fy(x+1,y+1.4,.35+k*.42,.12,.07,COP[0])).join(&#x27;&#x27;);
+const cub=(c,s,f)=&gt;M(box(-s/2,-s/2,.1,s,s,s,c)+(f?box(-.13,-.13,.1+s,.26,.26,.14,COP):&#x27;&#x27;));
+const stm=(sx,sy,dx,dy,c,f,k)=&gt;`&lt;g transform=&quot;translate(${sx},${sy})&quot;&gt;&lt;g&gt;&lt;animateMotion dur=&quot;2.4s&quot; begin=&quot;-${k*.8}s&quot; repeatCount=&quot;indefinite&quot; path=&quot;M0,0L${dx},${dy}&quot;/&gt;&lt;animate attributeName=&quot;opacity&quot; dur=&quot;2.4s&quot; begin=&quot;-${k*.8}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;0;1;1;0&quot; keyTimes=&quot;0;.15;.8;1&quot;/&gt;${cub(c,.5,f)}&lt;/g&gt;&lt;/g&gt;`;
+const lst=(x,y)=&gt;box(x,y,0,2.6,.6,.3,NAV)+box(x+.1,y+.25,.3,2.4,.1,1.9,LIT)+fy(x+.35,y+.35,1.85,1.9,.18,DRK[1],.7)+fy(x+.35,y+.35,1.3,1.9,.3,COP[1])+fy(x+.35,y+.35,.8,1.9,.18,DRK[1],.7);
+const MON=(mx,my,mz)=&gt;box(mx+.9,my,.9,.6,.12,.16,LIT)+box(mx,my,mz,2.4,.12,1.2,LIT)+fy(mx+.1,my+.12,mz+.1,2.2,1,DRK[2])+[.75,.5,.25].map(z=&gt;fy(mx+.25,my+.12,mz+z,1.8,.09,&#x27;#e8edf3&#x27;,.35)).join(&#x27;&#x27;);
+const prf=(x,y)=&gt;{const sx=x+.2,sy=y+.5,f=y=&gt;pt(sx+y[0],sy+.1,.35+y[1]);return box(x,y,0,1.8,1.2,.35,NAV)+box(sx,sy,.35,1.4,.1,1.8,SAN)+[1.45,1.2,.95].map(z=&gt;fy(sx+.2,sy+.1,.35+z,1,.12,LIT[0])).join(&#x27;&#x27;)+`&lt;path d=&quot;M${f([.35,.7])} L${f([.6,.45])} L${f([1.1,1.05])}&quot; fill=&quot;none&quot; stroke=&quot;${COP[1]}&quot; stroke-width=&quot;4.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;`};
+const pill=(id,t,x,y,f,c,s,al)=&gt;`&lt;g transform=&quot;translate(${x},${y})&quot;&gt;&lt;g ${id?`id=&quot;${id}&quot;`:&#x27;&#x27;} class=&quot;pl ${al?&#x27;al&#x27;:&#x27;&#x27;}&quot;&gt;&lt;rect y=&quot;-19&quot; height=&quot;38&quot; rx=&quot;19&quot; fill=&quot;${f}&quot; ${s?`stroke=&quot;${s}&quot; stroke-width=&quot;2&quot;`:&#x27;&#x27;}/&gt;&lt;text y=&quot;8&quot; text-anchor=&quot;middle&quot; font-size=&quot;22&quot; font-weight=&quot;700&quot; fill=&quot;${c}&quot;&gt;${t}&lt;/text&gt;&lt;/g&gt;&lt;/g&gt;`;
+const dia=(i,x,y,w,d)=&gt;`&lt;polygon id=&quot;g${i}&quot; class=&quot;gl&quot; points=&quot;${pt(x,y,0)} ${pt(x+w,y,0)} ${pt(x+w,y+d,0)} ${pt(x,y+d,0)}&quot; fill=&quot;${SAN[1]}&quot;/&gt;`;
+const g=i=&gt;document.getElementById(i);
+const CX=830,CY=268,RX=500,RY=112,k=.5523,r=v=&gt;Math.round(v);
+const ring=`M${CX-RX},${CY}C${CX-RX},${r(CY-RY*k)} ${r(CX-RX*k)},${CY-RY} ${CX},${CY-RY}C${r(CX+RX*k)},${CY-RY} ${CX+RX},${r(CY-RY*k)} ${CX+RX},${CY}C${CX+RX},${r(CY+RY*k)} ${r(CX+RX*k)},${CY+RY} ${CX},${CY+RY}C${r(CX-RX*k)},${CY+RY} ${CX-RX},${r(CY+RY*k)} ${CX-RX},${CY}Z`;
+let h=`&lt;defs&gt;&lt;clipPath id=&quot;cp&quot;&gt;&lt;rect y=&quot;100&quot; width=&quot;1664&quot; height=&quot;330&quot;/&gt;&lt;/clipPath&gt;&lt;/defs&gt;&lt;rect y=&quot;430&quot; width=&quot;1664&quot; height=&quot;10&quot; fill=&quot;#08121f&quot;/&gt;&lt;rect y=&quot;100&quot; width=&quot;1664&quot; height=&quot;330&quot; fill=&quot;#112036&quot;/&gt;&lt;g clip-path=&quot;url(#cp)&quot; stroke=&quot;#e8edf3&quot; stroke-opacity=&quot;.05&quot;&gt;`;
+for(let i=-6;i-60;i++){const x=i*88-400;h+=`&lt;path d=&quot;M${x} 100l660 330&quot;/&gt;&lt;path d=&quot;M${x+660} 100l-660 330&quot;/&gt;`}
+h+=`&lt;/g&gt;`;
+const st=[[330,332,&#x27;Capture&#x27;],[830,184,&#x27;Signal&#x27;],[1330,332,&#x27;Alignment&#x27;],[830,408,&#x27;Attention&#x27;]];
+const [sx0,sy0]=cn(288,224,3.6,3.2),[px0,py0]=[sx0+4.5,sy0+.6];
+const [vx,vy]=cn(830,132,1.4,1.4);
+const [lx,ly]=cn(1030,344,2.6,.6),[rx,ry]=G(950,350);
+const [dx,dy]=cn(1330,262,3.2,1.3),[qx,qy]=cn(830,284,1.8,1.2);
+const gl=[[330,254,7,6],[830,148,5,5],[1330,254,6.4,5.4],[830,354,6,5]].map((a,i)=&gt;dia(i,...cn(a[0],a[1],a[2],a[3]),a[2],a[3])).join(&#x27;&#x27;);
+h+=gl+`&lt;path d=&quot;${ring}&quot; fill=&quot;none&quot; stroke=&quot;#e8edf3&quot; stroke-opacity=&quot;.5&quot; stroke-width=&quot;2&quot; stroke-dasharray=&quot;12 14&quot;/&gt;`;
+[[330,268],[830,156],[1330,268],[830,380]].forEach(a=&gt;h+=`&lt;path d=&quot;M${a[0]},${a[1]}L830,284&quot; stroke=&quot;#e8edf3&quot; stroke-opacity=&quot;.3&quot; stroke-width=&quot;2&quot; stroke-dasharray=&quot;4 9&quot;/&gt;`);
+h+=srv(vx,vy)+[0,1,2].map(k=&gt;stm(...px(vx+.7,vy+3.6,0),48,-24,NAV,k==1,k)).join(&#x27;&#x27;)+[0,1,2].map(k=&gt;stm(...px(vx+1.5,vy+.7,0),53,26,COP,0,k)).join(&#x27;&#x27;);
+h+=shop(sx0,sy0)+lst(lx,ly);
+h+=box(dx,dy,0,2.6,1.2,.9,NAV)+MON(dx+.3,dy+.4,1.05)+box(dx+2.3,dy+.5,.9,.7,.5,.1,SAN)+box(dx+2.4,dy+.6,1,.5,.1,.04,COP)+pp(dx+2.9,dy-1.3,NAV,LIT);
+h+=prf(qx,qy);
+h+=pair(px0,py0)+phn(px0+1,py0-.1);
+h+=pp(rx,ry,COP,SAN)+arm(rx,ry+.6,COP)+box(rx+.12,ry+.9,.65,.36,.14,.62,DRK)+fy(rx+.16,ry+1.04,.7,.28,.5,COP[0]);
+h+=`&lt;g id=&quot;cb&quot;&gt;&lt;animateMotion dur=&quot;12s&quot; repeatCount=&quot;indefinite&quot; path=&quot;${ring}&quot; keyPoints=&quot;0;.25;.5;.75;1&quot; keyTimes=&quot;0;.25;.5;.75;1&quot; calcMode=&quot;spline&quot; keySplines=&quot;${Array(4).fill(&#x27;.5 0 .5 1&#x27;).join(&#x27;;&#x27;)}&quot;/&gt;&lt;polygon points=&quot;-18,0 0,-9 18,0 0,9&quot; fill=&quot;#0d1a2e&quot; opacity=&quot;.45&quot;/&gt;&lt;g transform=&quot;translate(0,-8)&quot;&gt;${cub(COP,.7)}&lt;/g&gt;&lt;/g&gt;`;
+h+=pill(&#x27;&#x27;,&#x27;Proof&#x27;,830,216,SAN[1],&#x27;#0d1a2e&#x27;);
+[[330,136,&#x27;Capture&#x27;,&#x27;customer conversations&#x27;],[830,30,&#x27;Signal&#x27;,&#x27;key issues and opportunities&#x27;],[1330,138,&#x27;Alignment&#x27;,&#x27;priorities&#x27;],[1160,386,&#x27;Attention&#x27;,&#x27;right accounts, right conversations&#x27;]].forEach((a,i)=&gt;h+=pill(&#x27;p&#x27;+i,`&lt;tspan fill=&quot;#8f5232&quot; font-weight=&quot;800&quot;&gt;${a[2]}&lt;/tspan&gt;&lt;tspan dx=&quot;10&quot;&gt;${a[3]}&lt;/tspan&gt;`,a[0],a[1],SAN[1],&#x27;#0d1a2e&#x27;,&#x27;&#x27;,1));
+document.getElementById(&#x27;s&#x27;).innerHTML=h;
+document.querySelectorAll(&#x27;.pl&#x27;).forEach(p=&gt;{const t=p.lastChild,w=(t.getComputedTextLength()||t.textContent.length*12.5)+36;p.firstChild.setAttribute(&#x27;width&#x27;,w);p.firstChild.setAttribute(&#x27;x&#x27;,-w/2)});
+const sv=g(&#x27;s&#x27;);
+function nx(i){const ph=sv.getCurrentTime()%12;let d=((i*3-ph)%12+12)%12;if(d&gt;11.4)d=0;
+setTimeout(()=&gt;{g(&#x27;p&#x27;+i).classList.add(&#x27;on&#x27;);g(&#x27;g&#x27;+i).classList.add(&#x27;on&#x27;);
+setTimeout(()=&gt;g(&#x27;p&#x27;+i).classList.remove(&#x27;on&#x27;),2500);setTimeout(()=&gt;g(&#x27;g&#x27;+i).classList.remove(&#x27;on&#x27;),1800);nx((i+1)%4)},d*1000)}
+// Copied from the Silverback deck&#x27;s loop-seed.html (same loop as the seed deck&#x27;s loop slide) on December 14, 2026.
+// Labels set to: Capture (customer conversations), Signal (key issues and opportunities), Alignment (priorities), Attention (right accounts, right conversations), Proof at the center.
+// Opened on its own it shows on navy; ?embed keeps it transparent. ?t=9 freezes at second 9 for stills and video frames.
+var Q=location.search;if(Q.indexOf(&#x27;preview&#x27;)&gt;-1||(window.top===window&amp;&amp;Q.indexOf(&#x27;embed&#x27;)&lt;0))document.body.className=&#x27;preview&#x27;;
+const TM=Q.match(/[?&amp;]t=([\d.]+)/);
+if(TM){const t=+TM[1];sv.setCurrentTime(t);sv.pauseAnimations();document.querySelector(&#x27;svg&#x27;).style.animation=&#x27;none&#x27;;const ph=t%12,i=Math.floor(ph/3),into=ph-i*3;g(&#x27;g&#x27;+i).classList.add(&#x27;on&#x27;);g(&#x27;g&#x27;+i).style.transition=&#x27;none&#x27;;if(into&gt;1.8)g(&#x27;g&#x27;+i).style.opacity=String(.45*Math.max(0,1-(into-1.8)/.7));document.querySelectorAll(&#x27;.pl&#x27;).forEach(p=&gt;p.style.animation=&#x27;none&#x27;)}
+else nx(0);
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" sandbox="allow-scripts" scrolling="no" style="border:0;background:transparent;position:absolute; top:357px; left:412px; width:1096px; height:290px"></iframe>
+<p class="eyebrow rise">Meet Minecart</p>
+<h2 class="rise d1">Minecart is a system of action that turns customer conversations into the next best action.</h2>
+<div style="height:290px; flex:0 0 auto"></div>
+<div class="row rise d3" style="margin-top:30px; margin-bottom:-6px">
+<div class="card" style="padding:24px 28px; gap:6px"><p class="num">1</p><p class="text" style="font-size:26px">Reps spend less time on admin and more time with the right customers.</p></div>
+<div class="card" style="padding:24px 28px; gap:6px"><p class="num">2</p><p class="text" style="font-size:26px">Managers, finance, purchasing and marketing each see only what they need to act on.</p></div>
+<div class="card hot" style="padding:24px 28px; gap:6px"><p class="num">3</p><p class="text" style="font-size:26px">Companies build a record of what their people know, the foundation AI agents need.</p></div>
+</div>
+<p class="text rise d4" style="color:#e3b48f; margin-bottom:-30px">Minecart makes sales teams more effective today and builds an intelligence system that gets smarter over time.</p>
+<img class="logo" src="img/b55f35f3a5489a1a047724c0e59065ac.png" alt="Tromml">
+<p class="pnum">4 / 13</p>
+
+</section>
+
+<section id="loop" data-transition="fade">
+<p class="eyebrow rise">How it works</p>
+<div class="row rise d1" style="gap:24px; align-items:flex-start">
+<div style="flex:1; display:flex; flex-direction:column; gap:12px"><p class="num">1. Capture</p><h3>Reps log more and better notes with voice-first capture.</h3><p class="text">Field notes, emails and VoIP calls land on the right account, with no forms to fill in.</p><div style="height:412px; flex:0 0 auto"></div></div>
+<div style="width:150px; flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:10px; padding-top:300px"><p class="arrow">→</p><p class="source" style="text-align:center">Fuller notes, clearer signal</p></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:12px"><p class="num">2. Signal</p><h3>Fuller notes give the right person a clear signal.</h3><p class="text">Minecart pulls out follow-ups, opportunities and issues and sends each one to the people who can act on it.</p><div style="height:412px; flex:0 0 auto"></div></div>
+</div>
+<img class="rise d2" src="img/cfbb0466396a556192686e46fb0e13a3.png" alt="A rep speaks one note into the Minecart app after a visit to Great Lakes Auto Supply (sample data)" style="position:absolute; top:444px; left:128px; width:733px; height:412px; border-radius:16px; object-fit:cover">
+<div class="rise d3" style="position:absolute; top:444px; left:1059px; width:733px; height:130px; justify-content:center; box-sizing:border-box; display:flex; flex-direction:column; gap:3px; padding:10px 28px; background:#1a2a42; border:2px solid #b06842; border-radius:14px"><p style="font-size:24px; font-weight:700; line-height:1.25; color:#f3eee7"><span style="color:#d08a55">Issue:</span> Diff kit orders stopped over fill rate</p><p style="font-size:24px; line-height:1.25; color:#cdd5de"><b style="color:#f3eee7">Sales manager</b> calls the branch</p><p style="font-size:24px; line-height:1.25; color:#cdd5de"><b style="color:#f3eee7">Operations</b> fixes the fill rate</p></div>
+<div class="rise d4" style="position:absolute; top:585px; left:1059px; width:733px; height:130px; justify-content:center; box-sizing:border-box; display:flex; flex-direction:column; gap:3px; padding:10px 28px; background:#1a2a42; border:2px solid #b06842; border-radius:14px"><p style="font-size:24px; font-weight:700; line-height:1.25; color:#f3eee7"><span style="color:#d08a55">Opportunity:</span> Axle shafts for two shops, $2,400</p><p style="font-size:24px; line-height:1.25; color:#cdd5de"><b style="color:#f3eee7">Inside sales</b> quotes both shops</p><p style="font-size:24px; line-height:1.25; color:#cdd5de"><b style="color:#f3eee7">Supplier partner</b> plans the stock</p></div>
+<div class="rise d5" style="position:absolute; top:726px; left:1059px; width:733px; height:130px; justify-content:center; box-sizing:border-box; display:flex; flex-direction:column; gap:3px; padding:10px 28px; background:#1a2a42; border:2px solid #b06842; border-radius:14px"><p style="font-size:24px; font-weight:700; line-height:1.25; color:#f3eee7"><span style="color:#d08a55">Follow-up:</span> Send Tony the axle shaft spec sheet</p><p style="font-size:24px; line-height:1.25; color:#cdd5de"><b style="color:#f3eee7">Marketing</b> sends the spec sheet</p><p style="font-size:24px; line-height:1.25; color:#cdd5de"><b style="color:#f3eee7">The rep</b> follows up on the next visit</p></div>
+<img class="logo" src="img/b55f35f3a5489a1a047724c0e59065ac.png" alt="Tromml">
+<p class="foot">The screens on this slide and the next are from Minecart, with sample data. The people are an example.</p>
+<p class="pnum">5 / 13</p>
+
+</section>
+
+<section id="how2" class="alt" data-transition="fade">
+<p class="eyebrow rise">How it works</p>
+<div class="row rise d1" style="gap:24px; align-items:flex-start">
+<div style="flex:1; display:flex; flex-direction:column; gap:12px"><p class="num">3. Alignment</p><h3>Managers see what the market is saying and set a strategy.</h3><p class="text">Minecart turns that strategy into each rep’s plan for the week, with talking points.</p><div style="height:412px; flex:0 0 auto"></div></div>
+<div style="width:150px; flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:10px; padding-top:300px"><p class="arrow">→</p><p class="source" style="text-align:center">A shared plan, focused reps</p></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:12px"><p class="num">4. Attention</p><h3>Reps spend their time on the accounts that matter most.</h3><p class="text">Better-aimed visits lead to better conversations, and better conversations lead to better capture.</p><div style="height:412px; flex:0 0 auto"></div></div>
+</div>
+<div class="rise d2" style="position:absolute; top:444px; left:128px; width:733px; height:412px; box-sizing:border-box; display:flex; flex-direction:column; padding:18px 28px 8px; background:#fbfaf8; border-radius:16px"><div style="display:flex; flex-direction:row; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:2px solid #b06842"><p style="font-size:28px; font-weight:700; line-height:1.25; color:#0d1a2e">Kalamazoo campaign</p><p style="font-size:24px; font-weight:600; line-height:1.25; color:#a0622a">19 shops for Marcus and Dana</p></div>
+<div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:4px; border-bottom:1px solid #e3dfd8"><div style="display:flex; flex-direction:row; justify-content:space-between; align-items:center"><p style="font-size:26px; font-weight:700; line-height:1.25; color:#111827">Portage Road Auto Repair</p><p style="font-size:24px; font-weight:600; line-height:1.25; color:#92400e; background:#fef3c7; border-radius:8px; padding:2px 12px">15 months ago</p></div><p style="font-size:24px; line-height:1.25; color:#4b5563">Asked about axle shafts for lifted trucks</p></div>
+<div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:4px; border-bottom:1px solid #e3dfd8"><div style="display:flex; flex-direction:row; justify-content:space-between; align-items:center"><p style="font-size:26px; font-weight:700; line-height:1.25; color:#111827">Oshtemo Tire &amp; Service</p><p style="font-size:24px; font-weight:600; line-height:1.25; color:#b93a0a; background:#ffedd5; border-radius:8px; padding:2px 12px">Never visited</p></div><p style="font-size:24px; line-height:1.25; color:#4b5563">On the Kalamazoo branch’s customer list</p></div>
+<div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:4px; "><div style="display:flex; flex-direction:row; justify-content:space-between; align-items:center"><p style="font-size:26px; font-weight:700; line-height:1.25; color:#111827">Gull Road Garage</p><p style="font-size:24px; font-weight:600; line-height:1.25; color:#92400e; background:#fef3c7; border-radius:8px; padding:2px 12px">13 months ago</p></div><p style="font-size:24px; line-height:1.25; color:#4b5563">Runs four bays and does a lot of gear work</p></div>
+</div>
+<img class="rise d3" src="img/7a22f845b79bb3d4449b863e7e4c0a62.png" alt="The rep’s worklist for the day next to the briefing for the first account on it (sample data)" style="position:absolute; top:444px; left:1059px; width:733px; height:412px; border-radius:16px; object-fit:cover">
+<img class="logo" src="img/b55f35f3a5489a1a047724c0e59065ac.png" alt="Tromml">
+<p class="pnum" id="e5-116u5d9">6 / 13</p>
+
+</section>
+
+<section id="adoption" data-transition="fade">
+<iframe class="rise d2" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;Adoption visual, version 2&lt;/title&gt;
+&lt;style&gt;
+  :root{--navy:#0d1a2e;--line:#24395a;--bronze:#b06842;--bronze-hi:#d08a55;--cream:#ede3d8;--muted:#6f8096;--soft:#a9b6c6}
+  html,body{margin:0;padding:0}
+  body{background:transparent;font-family:-apple-system,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif;color:var(--cream)}
+  body.alone{background:var(--navy)}
+  #stage{position:relative;width:1664px;height:540px;overflow:hidden}
+  .grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:24px 0 0}
+  .card{position:relative;height:516px;border:1px solid var(--line);border-radius:18px;background:rgba(20,36,59,.55);padding:34px 36px;box-sizing:border-box}
+  .label{font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .sub{font-size:24px;color:var(--muted);margin-top:8px}
+  .big{position:absolute;left:36px;top:118px;font-size:88px;font-weight:600;color:var(--bronze-hi);letter-spacing:-.02em}
+  .big small{font-size:34px;font-weight:500;color:var(--soft);margin-left:10px;letter-spacing:0}
+  /* card 1 ring */
+  .ring{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);width:210px;height:210px}
+  .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring .track{fill:none;stroke:var(--line);stroke-width:26}
+  .ring .arc{fill:none;stroke:var(--bronze);stroke-width:26;stroke-linecap:round}
+  .ring .mid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:24px;color:var(--soft);text-align:center;line-height:1.25}
+  /* card 2 bars */
+  .also{position:absolute;left:36px;top:224px;font-size:24px;color:var(--soft)}
+  .bars{position:absolute;left:36px;right:36px;bottom:32px;height:210px;display:flex;align-items:flex-end;gap:28px}.pr{flex:1;height:100%;display:flex;flex-direction:column}.duo{flex:1;display:flex;gap:6px;align-items:flex-end}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .fill{width:100%;border-radius:8px 8px 0 0}
+  .fill.before{background:var(--muted);opacity:.7}
+  .fill.after{background:var(--bronze)}
+  .val{font-size:26px;font-weight:600;margin-bottom:6px}
+  .cap{font-size:24px;color:var(--soft);margin-top:10px;text-align:center;line-height:1.3;white-space:nowrap}
+  /* card 3 hours */
+  .hours{position:absolute;left:56px;right:56px;bottom:32px}
+  .hgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+  .hr{aspect-ratio:1;border-radius:6px;background:var(--line)}
+  .hr.solid{background:var(--bronze)}
+  .hr.light{background:var(--bronze);opacity:.45}
+  .wk{font-size:24px;color:var(--soft);margin-top:14px}
+  .src{position:absolute;left:32px;right:32px;bottom:14px;font-size:16px;color:var(--muted)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;stage&quot;&gt;
+  &lt;div class=&quot;grid&quot;&gt;
+    &lt;div class=&quot;card&quot; id=&quot;c1&quot;&gt;
+      &lt;div class=&quot;label&quot;&gt;Rep adoption&lt;/div&gt;
+      &lt;div class=&quot;sub&quot;&gt;First 30 days on Minecart&lt;/div&gt;
+      &lt;div class=&quot;big&quot;&gt;&lt;span id=&quot;n1&quot;&gt;90&lt;/span&gt;%+&lt;small&gt;of reps&lt;/small&gt;&lt;/div&gt;
+      &lt;div class=&quot;ring&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 250 250&quot;&gt;&lt;circle class=&quot;track&quot; cx=&quot;125&quot; cy=&quot;125&quot; r=&quot;100&quot;/&gt;&lt;circle class=&quot;arc&quot; id=&quot;arc&quot; cx=&quot;125&quot; cy=&quot;125&quot; r=&quot;100&quot;/&gt;&lt;/svg&gt;
+        &lt;div class=&quot;mid&quot;&gt;adopted&lt;br&gt;Minecart&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card&quot; id=&quot;c2&quot;&gt;
+      &lt;div class=&quot;label&quot;&gt;Action items&lt;/div&gt;
+      &lt;div class=&quot;sub&quot;&gt;Notes with a next step, same 14 reps&lt;/div&gt;
+      &lt;div class=&quot;big&quot;&gt;84%&lt;small&gt;more&lt;/small&gt;&lt;/div&gt;
+      &lt;div class=&quot;bars&quot;&gt;&lt;div class=&quot;pr&quot;&gt;&lt;div class=&quot;duo&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;val&quot; id=&quot;a1&quot;&gt;124&lt;/div&gt;&lt;div class=&quot;fill before&quot; data-v=&quot;124&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;cap&quot;&gt;Previous CRM&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;pr&quot;&gt;&lt;div class=&quot;duo&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;val&quot; id=&quot;b1&quot;&gt;228&lt;/div&gt;&lt;div class=&quot;fill after&quot; data-v=&quot;228&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;cap&quot;&gt;Minecart&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card&quot; id=&quot;c3&quot;&gt;
+      &lt;div class=&quot;label&quot;&gt;Time saved&lt;/div&gt;
+      &lt;div class=&quot;sub&quot;&gt;Per rep, per week, as reported&lt;/div&gt;
+      &lt;div class=&quot;big&quot;&gt;2 to 4&lt;small&gt;hours&lt;/small&gt;&lt;/div&gt;
+      &lt;div class=&quot;hours&quot;&gt;
+        &lt;div class=&quot;hgrid&quot; id=&quot;hgrid&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;wk&quot;&gt;Out of a 40-hour work week&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;src&quot;&gt;Adoption and detail captured: Tromml customer data, December 15, 2026. Time saved: reported by customers.&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const q=new URLSearchParams(location.search);
+if(window.top===window&amp;&amp;!q.has(&#x27;embed&#x27;)) document.body.classList.add(&#x27;alone&#x27;);var st=document.getElementById(&#x27;stage&#x27;);st.style.transformOrigin=&#x27;0 0&#x27;;function fit(){st.style.transform=&#x27;scale(&#x27;+(innerWidth/1664)+&#x27;)&#x27;}fit();addEventListener(&#x27;resize&#x27;,fit);document.querySelector(&#x27;.src&#x27;).style.display=&#x27;none&#x27;;
+const C=2*Math.PI*100, arc=document.getElementById(&#x27;arc&#x27;);
+arc.style.strokeDasharray=C;
+const hg=document.getElementById(&#x27;hgrid&#x27;);const hrs=[];
+for(let i=0;i&lt;40;i++){const d=document.createElement(&#x27;div&#x27;);d.className=&#x27;hr&#x27;;hg.appendChild(d);hrs.push(d)}
+const BAR_H=126;
+const ease=t=&gt;t&lt;=0?0:t&gt;=1?1:1-Math.pow(1-t,3);
+const seg=(t,a,b)=&gt;ease((t-a)/(b-a));
+function render(t){
+  [&#x27;c1&#x27;,&#x27;c2&#x27;,&#x27;c3&#x27;].forEach((id,i)=&gt;{const p=seg(t,0.2+i*0.35,0.9+i*0.35);const el=document.getElementById(id);el.style.opacity=p;el.style.transform=`translateY(${(1-p)*24}px)`});
+  // card 1: ring fills to 92% (46 of 50 reps) from 1.0s to 2.8s; the number fades in when the ring lands
+  const r=seg(t,1.0,2.8);
+  arc.style.strokeDashoffset=C*(1-0.92*r);
+  document.getElementById(&#x27;n1&#x27;).textContent=&#x27;90&#x27;;
+  document.querySelector(&#x27;#c1 .big&#x27;).style.opacity=seg(t,2.2,3.0);
+  // card 2: bars 1.6s to 3.6s
+  const a=seg(t,1.6,2.3),b=seg(t,2.3,3.6);
+  document.querySelectorAll(&#x27;#c2 .fill&#x27;).forEach(e=&gt;{e.style.height=(Math.max(3,BAR_H*e.dataset.v/228)*(e.classList.contains(&#x27;before&#x27;)?a:b))+&#x27;px&#x27;});
+  document.querySelectorAll(&#x27;#c2 .val&#x27;).forEach(e=&gt;{e.style.opacity=e.id[0]==&#x27;a&#x27;?a:b});
+  document.querySelector(&#x27;#c2 .big&#x27;).style.opacity=seg(t,3.0,3.8);
+  // card 3: hours 1 and 2 light solid, 3 and 4 light softer
+  hrs.forEach((h,i)=&gt;{h.className=&#x27;hr&#x27;;if(i&lt;2&amp;&amp;t&gt;=2.6+i*0.3)h.classList.add(&#x27;solid&#x27;);else if(i&gt;=2&amp;&amp;i&lt;4&amp;&amp;t&gt;=2.6+i*0.3)h.classList.add(&#x27;light&#x27;)});
+  document.querySelector(&#x27;#c3 .big&#x27;).style.opacity=seg(t,3.6,4.4);
+  document.querySelector(&#x27;.wk&#x27;).style.opacity=seg(t,3.9,4.6);
+  document.querySelector(&#x27;.src&#x27;).style.opacity=seg(t,4.2,5.0);
+}
+if(q.has(&#x27;still&#x27;)) render(99);
+else if(q.has(&#x27;t&#x27;)) render(parseFloat(q.get(&#x27;t&#x27;)));
+else {const s=performance.now();(function f(){render((performance.now()-s)/1000);requestAnimationFrame(f)})()}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" sandbox="allow-scripts" scrolling="no" style="border:0;background:transparent;position:absolute; top:369px; left:128px; width:1664px; height:540px"></iframe>
+<p class="eyebrow rise">Adoption</p>
+<h2 class="rise d1">Reps use Minecart because it fits how they already work, and they act on more of what they hear.</h2>
+<img class="logo" src="img/b55f35f3a5489a1a047724c0e59065ac.png" alt="Tromml">
+<p class="pnum" id="e4-1qb9hdd">7 / 13</p>
+
+</section>
+
+<section id="customers" data-transition="fade">
+<p class="eyebrow rise">Traction</p>
+<h2 class="rise d1">In summer 2026, we started rolling out Minecart across the supply chain.</h2>
+<div class="row rise d2" style="gap:96px; align-items:stretch; height:500px; flex:0 0 auto">
+<div style="width:680px; flex:0 0 auto; display:flex; flex-direction:column; gap:14px">
+<p class="num">Monthly recurring revenue</p>
+<div class="row" style="gap:32px; align-items:flex-end; flex:1">
+<div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:12px; height:100%"><p class="text" style="font-weight:700; color:#cdd5de">$1.2K</p><div class="bar " style="width:100%; height:26px; animation-delay:0.3s"></div><p class="source">June 2026</p></div>
+<div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:12px; height:100%"><p class="text" style="font-weight:700; color:#cdd5de">$4.4K</p><div class="bar " style="width:100%; height:94px; animation-delay:0.5s"></div><p class="source">August 2026</p></div>
+<div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:12px; height:100%"><p class="text" style="font-weight:700; color:#f3eee7">$16.5K</p><div class="bar hot" style="width:100%; height:351px; animation-delay:0.7s"></div><p class="source">Today</p></div>
+</div></div>
+<div style="flex:1; display:flex; flex-direction:column; justify-content:space-between">
+<div style="display:flex; flex-direction:column; gap:20px; padding:0 0 24px; "><p class="num">Rep agencies</p><div class="row" style="gap:26px; align-items:center; height:92px"><img src="img/95a1a5afb571e91b37ffc333ad17d514.png" alt="Kunzman &amp; Associates" style="width:244px; height:46px; object-fit:contain"><img src="img/5262cdbd2b7f07fd6e43776030a1f5a4.png" alt="JOSCO" style="width:202px; height:48px; object-fit:contain"><img src="img/f5fc836e7f8f28f4f8a81c9d9610866e.png" alt="NorthPro Representatives" style="width:126px; height:82px; object-fit:contain"><img src="img/5f23fc258dc89aaf3dc6616a6eb009af.png" alt="Capoli Sales" style="width:86px; height:82px; object-fit:contain"><img src="img/be5504b9a563f575879fe54b35d97f60.png" alt="Joyce Sales" style="width:124px; height:58px; object-fit:contain"></div></div>
+<div style="display:flex; flex-direction:column; gap:20px; padding:24px 0 24px; border-top:1px solid #cbd5e12e"><p class="num">Distributors</p><div class="row" style="gap:56px; align-items:center; height:92px"><img src="img/885ba0e0b23d4a3e8c8a42332365b88b.png" alt="ACI Parts Plus" style="width:266px; height:56px; object-fit:contain"><img src="img/5d14236dce05bb6d6ca14c20e655a2b5.png" alt="Auto-Wares" style="width:235px; height:64px; object-fit:contain"><img src="img/f9ff5243ac76c5b34f71128ad7343a46.png" alt="OK4WD" style="width:268px; height:56px; object-fit:contain"></div></div>
+<div style="display:flex; flex-direction:column; gap:20px; padding:24px 0 0; border-top:1px solid #cbd5e12e"><p class="num">Suppliers</p><div class="row" style="gap:56px; align-items:center; height:92px"><img src="img/18ef737014f8096ebb0e9c7af6a2c3d5.png" alt="Snap-on" style="width:278px; height:54px; object-fit:contain"><img src="img/71e5f252f4db613f05e655e8e7483cfd.png" alt="Racing &amp; Performance" style="width:287px; height:52px; object-fit:contain"></div></div>
+</div></div>
+<img class="logo" src="img/b55f35f3a5489a1a047724c0e59065ac.png" alt="Tromml">
+<p class="foot">Minecart subscription revenue only, as of December 17, 2026. Logos include customers for our other work.</p>
+<p class="pnum">8 / 13</p>
+
+</section>
+
+<section id="land" data-transition="fade">
+<p class="eyebrow rise">Land and expand</p>
+<h2 class="rise d1">We land with the field team, and every account grows from there, at every step of the supply chain.</h2>
+<div class="row rise d2" style="align-items:stretch">
+<div class="card" style="gap:14px"><p class="num">Distributors</p><p class="stat">$24K <span style="color:#8494a7">→</span> $107K</p><p class="source">Average ACV at start, then full potential</p><p class="text">Land with the outside sales team. Grow to the counter teams at every store, then data feeds.</p><p class="source" style="color:#e8c9ad">ACI Parts Plus, Auto-Wares, OK4WD</p></div>
+<div class="card hot" style="gap:14px"><p class="num">Rep agencies</p><p class="stat">$14K <span style="color:#8494a7">→</span> $30K</p><p class="source">Average ACV at start, then full potential</p><p class="text">Land with the owner and the first reps. Grow to every rep and the reports each manufacturer receives.</p><p class="source" style="color:#e8c9ad">Kunzman, JOSCO, NorthPro, Joyce Sales</p></div>
+<div class="card" style="gap:14px"><p class="num">Suppliers</p><p class="stat">$12K <span style="color:#8494a7">→</span> $48K</p><p class="source">Average ACV at start, then full potential</p><p class="text">Land with the field sales team. Grow to inside sales, then data feeds to marketing and product.</p><p class="source" style="color:#e8c9ad">Racing &amp; Performance, Snap-on</p></div>
+</div>
+<p class="text rise d3" data-fit="shrink" style="color:#e8c9ad;font-family:'Space Grotesk', Arial, sans-serif;font-size:26px;font-weight:700;font-style:normal;line-height:1.2;letter-spacing:2px;text-transform:uppercase">Rep agencies are a key customer segment due to their ability to create pull with distributors and suppliers, especially given reporting requirements.</p>
+<img class="logo" src="img/b55f35f3a5489a1a047724c0e59065ac.png" alt="Tromml">
+<p class="pnum">9 / 13</p>
+
+</section>
+
+<section id="partners" class="alt" data-transition="fade">
+<iframe class="rise d2" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Loop network visual&lt;/title&gt;&lt;style&gt;
+html,body{margin:0;background:transparent;overflow:hidden;height:100%}
+body.preview{background:#0d1a2e}
+svg{width:100%;height:100%;display:block;font-family:-apple-system,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif}
+.lb{fill:#e8edf3;font-size:22px;font-weight:600;letter-spacing:.3px;text-anchor:middle;paint-order:stroke;stroke:#0d1a2e;stroke-width:7px;stroke-linejoin:round}
+.st{font-size:18px;font-weight:700;text-anchor:middle}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;svg id=&quot;s&quot; viewBox=&quot;-120 0 1840 1035&quot; style=&quot;mask-image:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000)&quot;&gt;&lt;/svg&gt;&lt;script&gt;
+// Loop network visual, December 14, 2026.
+// The main loop (current customer) is the same isometric scene as loop-visual.html, with Capture, Signal,
+// Alignment, Attention and Proof, large at the bottom. Proof arcs out from its center to five smaller loops set
+// back in an arch; each starts its own copy of the 3D loop, and neighbors connect to each other through their Proof. Plays once (about 9 seconds) and keeps rotating.
+// Opened on its own it shows on navy; ?embed keeps it transparent. ?nolayer leaves out the intelligence layer. ?still shows the finished state. ?t=9 freezes at second 9.
+var Q=location.search;if(Q.indexOf(&#x27;preview&#x27;)&gt;-1||(window.top===window&amp;&amp;Q.indexOf(&#x27;embed&#x27;)&lt;0))document.body.className=&#x27;preview&#x27;;
+// ---- the loop scene, from loop-visual.html (scene coordinates: ring centered at 830,268; Proof at 830,284)
+const OX=62,OY=372,HW=22,HH=11,UZ=22;
+const px=(x,y,z)=&gt;[OX+(x-y)*HW,OY+(x+y)*HH-z*UZ];
+const pt=(x,y,z)=&gt;px(x,y,z).join(&#x27;,&#x27;);
+const G=(a,b)=&gt;{const u=(a-OX)/HW,v=(b-OY)/HH;return[(u+v)/2,(v-u)/2]};
+const cn=(a,b,w,d)=&gt;{const[x,y]=G(a,b);return[x-w/2,y-d/2]};
+const NAV=[&#x27;#24395a&#x27;,&#x27;#1a2d47&#x27;,&#x27;#142237&#x27;],SAN=[&#x27;#e8edf3&#x27;,&#x27;#cdd5de&#x27;,&#x27;#8494a7&#x27;],COP=[&#x27;#b06842&#x27;,&#x27;#8f5232&#x27;,&#x27;#74422a&#x27;],DRK=[&#x27;#142237&#x27;,&#x27;#0a1626&#x27;,&#x27;#08121f&#x27;],LIT=[&#x27;#e8edf3&#x27;,&#x27;#cdd5de&#x27;,&#x27;#b9c3cf&#x27;];
+const box=(x,y,z,a,b,c,m)=&gt;`&lt;polygon points=&quot;${pt(x,y,z+c)} ${pt(x+a,y,z+c)} ${pt(x+a,y+b,z+c)} ${pt(x,y+b,z+c)}&quot; fill=&quot;${m[0]}&quot;/&gt;&lt;polygon points=&quot;${pt(x,y+b,z)} ${pt(x+a,y+b,z)} ${pt(x+a,y+b,z+c)} ${pt(x,y+b,z+c)}&quot; fill=&quot;${m[1]}&quot;/&gt;&lt;polygon points=&quot;${pt(x+a,y,z)} ${pt(x+a,y+b,z)} ${pt(x+a,y+b,z+c)} ${pt(x+a,y,z+c)}&quot; fill=&quot;${m[2]}&quot;/&gt;`;
+const face=(x,y,z,b,c,col)=&gt;`&lt;polygon points=&quot;${pt(x,y,z)} ${pt(x,y+b,z)} ${pt(x,y+b,z+c)} ${pt(x,y,z+c)}&quot; fill=&quot;${col}&quot;/&gt;`;
+const fy=(x,y,z,a,c,col,o=1)=&gt;`&lt;polygon points=&quot;${pt(x,y,z)} ${pt(x+a,y,z)} ${pt(x+a,y,z+c)} ${pt(x,y,z+c)}&quot; fill=&quot;${col}&quot; fill-opacity=&quot;${o}&quot;/&gt;`;
+const M=s=&gt;`&lt;g transform=&quot;translate(${-OX},${-OY})&quot;&gt;${s}&lt;/g&gt;`;
+const pp=(x,y,t,hm)=&gt;box(x,y,0,.6,.6,.5,DRK)+box(x,y,.5,.6,.6,.6,t)+box(x+.1,y+.1,1.1,.4,.4,.4,hm);
+const arm=(x,y,t)=&gt;box(x+.23,y,.75,.14,.3,.15,t);
+const shop=(x,y)=&gt;box(x,y,0,3.6,3.2,1.6,NAV)+face(x+3.6,y+.7,0,1.9,1.1,DRK[2])+box(x+3.6,y+.5,1.1,.5,2.3,.18,COP)+box(x-.1,y-.1,1.6,3.8,3.4,.25,SAN);
+const pair=(x,y,o)=&gt;{const[bx,by]=px(x+.3,y+.9,2.5);return pp(x,y,COP,SAN)+arm(x,y+.6,COP)+arm(x,y+.9,NAV)+pp(x,y+1.2,NAV,LIT)+`&lt;g transform=&quot;translate(${bx},${by})&quot; opacity=&quot;0&quot;&gt;&lt;animate attributeName=&quot;opacity&quot; dur=&quot;4.4s&quot; begin=&quot;${-o}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;0;.85;.85;0;0&quot; keyTimes=&quot;0;.15;.55;.75;1&quot;/&gt;&lt;polygon points=&quot;-3,8 3,8 0,13&quot; fill=&quot;#e8edf3&quot;/&gt;&lt;rect x=&quot;-17&quot; y=&quot;-9&quot; width=&quot;34&quot; height=&quot;18&quot; rx=&quot;9&quot; fill=&quot;#e8edf3&quot;/&gt;${[-8,0,8].map(c=&gt;`&lt;circle cx=&quot;${c}&quot; cy=&quot;0&quot; r=&quot;2.4&quot; fill=&quot;#1a2d47&quot;/&gt;`).join(&#x27;&#x27;)}&lt;/g&gt;`};
+const phn=(x,y)=&gt;box(x,y,0,.7,.5,.35,NAV)+box(x+.12,y+.1,.35,.46,.2,.95,DRK)+fy(x+.17,y+.3,.45,.36,.75,COP[0])+fy(x+.24,y+.3,.98,.22,.08,LIT[0])+fy(x+.24,y+.3,.78,.22,.08,LIT[0]);
+const srv=(x,y)=&gt;box(x,y,0,1.4,1.4,2.3,DRK)+[0,1,2,3,4].map(k=&gt;fy(x+.15,y+1.4,.3+k*.42,1.1,.16,NAV[1])+face(x+1.4,y+.15,.3+k*.42,1.1,.16,NAV[2])+fy(x+1,y+1.4,.35+k*.42,.12,.07,COP[0])).join(&#x27;&#x27;);
+const cub=(c,s,f)=&gt;M(box(-s/2,-s/2,.1,s,s,s,c)+(f?box(-.13,-.13,.1+s,.26,.26,.14,COP):&#x27;&#x27;));
+const stm=(sx,sy,dx,dy,c,f,k,o)=&gt;`&lt;g transform=&quot;translate(${sx},${sy})&quot;&gt;&lt;g&gt;&lt;animateMotion dur=&quot;2.4s&quot; begin=&quot;${-(k*.8+o)}s&quot; repeatCount=&quot;indefinite&quot; path=&quot;M0,0L${dx},${dy}&quot;/&gt;&lt;animate attributeName=&quot;opacity&quot; dur=&quot;2.4s&quot; begin=&quot;${-(k*.8+o)}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;0;1;1;0&quot; keyTimes=&quot;0;.15;.8;1&quot;/&gt;${cub(c,.5,f)}&lt;/g&gt;&lt;/g&gt;`;
+const lst=(x,y)=&gt;box(x,y,0,2.6,.6,.3,NAV)+box(x+.1,y+.25,.3,2.4,.1,1.9,LIT)+fy(x+.35,y+.35,1.85,1.9,.18,DRK[1],.7)+fy(x+.35,y+.35,1.3,1.9,.3,COP[1])+fy(x+.35,y+.35,.8,1.9,.18,DRK[1],.7);
+const MON=(mx,my,mz)=&gt;box(mx+.9,my,.9,.6,.12,.16,LIT)+box(mx,my,mz,2.4,.12,1.2,LIT)+fy(mx+.1,my+.12,mz+.1,2.2,1,DRK[2])+[.75,.5,.25].map(z=&gt;fy(mx+.25,my+.12,mz+z,1.8,.09,&#x27;#e8edf3&#x27;,.35)).join(&#x27;&#x27;);
+const prf=(x,y)=&gt;{const sx=x+.2,sy=y+.5,f=y=&gt;pt(sx+y[0],sy+.1,.35+y[1]);return box(x,y,0,1.8,1.2,.35,NAV)+box(sx,sy,.35,1.4,.1,1.8,SAN)+[1.45,1.2,.95].map(z=&gt;fy(sx+.2,sy+.1,.35+z,1,.12,LIT[0])).join(&#x27;&#x27;)+`&lt;path d=&quot;M${f([.35,.7])} L${f([.6,.45])} L${f([1.1,1.05])}&quot; fill=&quot;none&quot; stroke=&quot;${COP[1]}&quot; stroke-width=&quot;4.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;`};
+const CX=830,CY=268,RX=500,RY=112,k=.5523,r=v=&gt;Math.round(v);
+const ring=`M${CX-RX},${CY}C${CX-RX},${r(CY-RY*k)} ${r(CX-RX*k)},${CY-RY} ${CX},${CY-RY}C${r(CX+RX*k)},${CY-RY} ${CX+RX},${r(CY-RY*k)} ${CX+RX},${CY}C${CX+RX},${r(CY+RY*k)} ${r(CX+RX*k)},${CY+RY} ${CX},${CY+RY}C${r(CX-RX*k)},${CY+RY} ${CX-RX},${r(CY+RY*k)} ${CX-RX},${CY}Z`;
+const [sx0,sy0]=cn(288,224,3.6,3.2),[px0,py0]=[sx0+4.5,sy0+.6];
+const [vx,vy]=cn(830,132,1.4,1.4);
+const [lx,ly]=cn(1030,344,2.6,.6),[rx,ry]=G(950,350);
+const [dx,dy]=cn(1330,262,3.2,1.3),[qx,qy]=cn(830,284,1.8,1.2);
+function scene(o){let h=`&lt;ellipse cx=&quot;${CX}&quot; cy=&quot;${CY+95}&quot; rx=&quot;${RX+120}&quot; ry=&quot;${RY+80}&quot; fill=&quot;#03070d&quot; opacity=&quot;.55&quot; filter=&quot;url(#bl)&quot;/&gt;&lt;ellipse cx=&quot;${CX}&quot; cy=&quot;${CY+42}&quot; rx=&quot;${RX+90}&quot; ry=&quot;${RY+70}&quot; fill=&quot;#0b1625&quot;/&gt;&lt;rect x=&quot;${CX-RX-90}&quot; y=&quot;${CY+10}&quot; width=&quot;${2*RX+180}&quot; height=&quot;32&quot; fill=&quot;#0b1625&quot;/&gt;&lt;ellipse cx=&quot;${CX}&quot; cy=&quot;${CY+10}&quot; rx=&quot;${RX+90}&quot; ry=&quot;${RY+70}&quot; fill=&quot;#1c3050&quot; stroke=&quot;#e8edf3&quot; stroke-opacity=&quot;.18&quot; stroke-width=&quot;2.5&quot;/&gt;`;
+ h+=`&lt;path d=&quot;${ring}&quot; fill=&quot;none&quot; stroke=&quot;#e8edf3&quot; stroke-opacity=&quot;.5&quot; stroke-width=&quot;2.5&quot; stroke-dasharray=&quot;12 14&quot;/&gt;`;
+ [[330,268],[830,156],[1330,268],[830,380]].forEach(a=&gt;h+=`&lt;path d=&quot;M${a[0]},${a[1]}L830,284&quot; stroke=&quot;#e8edf3&quot; stroke-opacity=&quot;.3&quot; stroke-width=&quot;2&quot; stroke-dasharray=&quot;4 9&quot;/&gt;`);
+ h+=srv(vx,vy)+[0,1,2].map(k=&gt;stm(...px(vx+.7,vy+3.6,0),48,-24,NAV,k==1,k,o)).join(&#x27;&#x27;)+[0,1,2].map(k=&gt;stm(...px(vx+1.5,vy+.7,0),53,26,COP,0,k,o)).join(&#x27;&#x27;);
+ h+=shop(sx0,sy0)+lst(lx,ly);
+ h+=box(dx,dy,0,2.6,1.2,.9,NAV)+MON(dx+.3,dy+.4,1.05)+box(dx+2.3,dy+.5,.9,.7,.5,.1,SAN)+box(dx+2.4,dy+.6,1,.5,.1,.04,COP)+pp(dx+2.9,dy-1.3,NAV,LIT);
+ h+=prf(qx,qy)+pair(px0,py0,o)+phn(px0+1,py0-.1);
+ h+=pp(rx,ry,COP,SAN)+arm(rx,ry+.6,COP)+box(rx+.12,ry+.9,.65,.36,.14,.62,DRK)+fy(rx+.16,ry+1.04,.7,.28,.5,COP[0]);
+ h+=`&lt;g&gt;&lt;animateMotion dur=&quot;12s&quot; begin=&quot;${-o}s&quot; repeatCount=&quot;indefinite&quot; path=&quot;${ring}&quot; keyPoints=&quot;0;.25;.5;.75;1&quot; keyTimes=&quot;0;.25;.5;.75;1&quot; calcMode=&quot;spline&quot; keySplines=&quot;${Array(4).fill(&#x27;.5 0 .5 1&#x27;).join(&#x27;;&#x27;)}&quot;/&gt;&lt;polygon points=&quot;-18,0 0,-9 18,0 0,9&quot; fill=&quot;#0d1a2e&quot; opacity=&quot;.45&quot;/&gt;&lt;g transform=&quot;translate(0,-8)&quot;&gt;${cub(COP,.7)}&lt;/g&gt;&lt;/g&gt;`;
+ return h}
+// ---- the network
+const W=&#x27;#e8edf3&#x27;,B=&#x27;#b06842&#x27;,BL=&#x27;#e0a37c&#x27;;
+const MAIN={n:&#x27;&#x27;,x:800,y:672,s:.8};
+const SAT=[ // smaller toward the back for depth
+ {x:205,y:430,s:.34,f:.95},{x:470,y:250,s:.22,f:.82},{x:800,y:178,s:.16,f:.72},{x:1130,y:250,s:.22,f:.82},{x:1395,y:430,s:.34,f:.95}];
+const at=(L,x,y)=&gt;[L.x+L.s*(x-CX),L.y+L.s*(y-284)];
+const on=t=&gt;`&lt;set attributeName=&quot;opacity&quot; to=&quot;1&quot; begin=&quot;${t}s&quot; fill=&quot;freeze&quot;/&gt;`;
+const fadeIn=(t,d=.7)=&gt;`&lt;animate attributeName=&quot;opacity&quot; from=&quot;0&quot; to=&quot;1&quot; begin=&quot;${t}s&quot; dur=&quot;${d}s&quot; fill=&quot;freeze&quot;/&gt;`;
+const HZ=70;
+let h=`&lt;defs&gt;&lt;filter id=&quot;bl&quot; x=&quot;-20%&quot; y=&quot;-50%&quot; width=&quot;140%&quot; height=&quot;200%&quot;&gt;&lt;feGaussianBlur stdDeviation=&quot;14&quot;/&gt;&lt;/filter&gt;&lt;linearGradient id=&quot;hz&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;#2a4166&quot; stop-opacity=&quot;0&quot;/&gt;&lt;stop offset=&quot;.45&quot; stop-color=&quot;#2a4166&quot; stop-opacity=&quot;.55&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#2a4166&quot; stop-opacity=&quot;0&quot;/&gt;&lt;/linearGradient&gt;&lt;linearGradient id=&quot;fg&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;#0d1a2e&quot; stop-opacity=&quot;.6&quot;/&gt;&lt;stop offset=&quot;.55&quot; stop-color=&quot;#0d1a2e&quot; stop-opacity=&quot;.25&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#0d1a2e&quot; stop-opacity=&quot;0&quot;/&gt;&lt;/linearGradient&gt;&lt;linearGradient id=&quot;gf&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;#fff&quot; stop-opacity=&quot;0&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#fff&quot; stop-opacity=&quot;1&quot;/&gt;&lt;/linearGradient&gt;&lt;mask id=&quot;gm&quot;&gt;&lt;rect y=&quot;${HZ}&quot;  x=&quot;-120&quot; width=&quot;1840&quot; height=&quot;${900-HZ}&quot; fill=&quot;url(#gf)&quot;/&gt;&lt;/mask&gt;&lt;/defs&gt;`;
+h+=`&lt;rect y=&quot;${HZ-60}&quot;  x=&quot;-120&quot; width=&quot;1840&quot; height=&quot;140&quot; fill=&quot;url(#hz)&quot;/&gt;&lt;g mask=&quot;url(#gm)&quot; stroke=&quot;#e8edf3&quot; stroke-opacity=&quot;.13&quot; stroke-width=&quot;1.2&quot;&gt;`;
+for(let i=-30;i&lt;=30;i++)h+=`&lt;line x1=&quot;800&quot; y1=&quot;${HZ}&quot; x2=&quot;${800+i*170}&quot; y2=&quot;900&quot;/&gt;`;
+for(let z=1;z&lt;40;z++){const y=HZ+830/(z*.55+.45);if(y&lt;900)h+=`&lt;line x1=&quot;0&quot; y1=&quot;${y.toFixed(1)}&quot; x2=&quot;1600&quot; y2=&quot;${y.toFixed(1)}&quot;/&gt;`}
+h+=&#x27;&lt;/g&gt;&#x27;;
+let LK=&#x27;&#x27;;
+// links between proofs: main to each organization, then organization to organization
+const links=[];SAT.forEach((s,k)=&gt;links.push({a:MAIN,b:s,t:1.2+k*.7}));
+for(let k=0;k&lt;4;k++)links.push({a:SAT[k],b:SAT[k+1],t:5.2+k*.3,lift:55});
+const P=L=&gt;at(L,830,262);
+links.forEach((l,i)=&gt;{const a=P(l.a),b=P(l.b),lift=l.lift||210,mx=(a[0]+b[0])/2,my=Math.min(a[1],b[1])-lift,p=`M${a[0].toFixed(1)},${a[1].toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)}`;
+ const draw=`&lt;animate attributeName=&quot;stroke-dashoffset&quot; from=&quot;1&quot; to=&quot;0&quot; begin=&quot;${l.t}s&quot; dur=&quot;.8s&quot; fill=&quot;freeze&quot;/&gt;`;
+ LK+=`&lt;g opacity=&quot;0&quot;&gt;${on(l.t)}&lt;path d=&quot;${p}&quot; pathLength=&quot;1&quot; stroke-dasharray=&quot;1 1&quot; stroke-dashoffset=&quot;1&quot; fill=&quot;none&quot; stroke=&quot;${B}&quot; stroke-width=&quot;8&quot; stroke-linecap=&quot;round&quot;&gt;${draw}&lt;/path&gt;&lt;path d=&quot;${p}&quot; pathLength=&quot;1&quot; stroke-dasharray=&quot;1 1&quot; stroke-dashoffset=&quot;1&quot; fill=&quot;none&quot; stroke=&quot;#0d1a2e&quot; stroke-width=&quot;3.2&quot; stroke-linecap=&quot;round&quot;&gt;${draw}&lt;/path&gt;&lt;/g&gt;`;
+ const D=(2.6+(i%3)*.4).toFixed(1);
+ for(let j=0;j&lt;2;j++){const st=(l.t+.8+j*D/2).toFixed(2);
+  LK+=`&lt;circle r=&quot;3.6&quot; fill=&quot;${BL}&quot; opacity=&quot;0&quot;&gt;${on(st)}&lt;animateMotion dur=&quot;${D}s&quot; begin=&quot;${st}s&quot; repeatCount=&quot;indefinite&quot; path=&quot;${p}&quot;/&gt;&lt;/circle&gt;`;
+  if(i&gt;=5){const s2=(+st+D/4).toFixed(2);LK+=`&lt;circle r=&quot;3.6&quot; fill=&quot;${BL}&quot; opacity=&quot;0&quot;&gt;${on(s2)}&lt;animateMotion dur=&quot;${D}s&quot; begin=&quot;${s2}s&quot; repeatCount=&quot;indefinite&quot; path=&quot;${p}&quot; keyPoints=&quot;1;0&quot; keyTimes=&quot;0;1&quot;/&gt;&lt;/circle&gt;`}}});
+// organizations: small loops in an arch behind the main loop; each starts when proof reaches it (farthest drawn first)
+const order=[2,1,3,0,4,-1];
+order.forEach(k=&gt;{if(k&lt;0){MAINDRAW();return}const s=SAT[k],t=1.2+k*.7+.8,[cx,cy]=P(s);
+ h+=`&lt;g opacity=&quot;0&quot;&gt;${fadeIn(t)}&lt;g opacity=&quot;${s.f}&quot; transform=&quot;translate(${s.x-CX*s.s},${s.y-284*s.s}) scale(${s.s})&quot;&gt;${scene(1.7*k+.9)}&lt;/g&gt;&lt;/g&gt;`;
+ h+=`&lt;ellipse cx=&quot;${cx}&quot; cy=&quot;${cy+20*s.s}&quot; rx=&quot;10&quot; ry=&quot;5&quot; fill=&quot;none&quot; stroke=&quot;${BL}&quot; stroke-width=&quot;3&quot; opacity=&quot;0&quot;&gt;&lt;animate attributeName=&quot;rx&quot; from=&quot;10&quot; to=&quot;${s.s*560}&quot; begin=&quot;${t}s&quot; dur=&quot;1.1s&quot; fill=&quot;freeze&quot;/&gt;&lt;animate attributeName=&quot;ry&quot; from=&quot;5&quot; to=&quot;${s.s*140}&quot; begin=&quot;${t}s&quot; dur=&quot;1.1s&quot; fill=&quot;freeze&quot;/&gt;&lt;animate attributeName=&quot;opacity&quot; values=&quot;0;.9;0&quot; keyTimes=&quot;0;.1;1&quot; begin=&quot;${t}s&quot; dur=&quot;1.1s&quot; fill=&quot;freeze&quot;/&gt;&lt;/ellipse&gt;`;
+});
+function MAINDRAW(){ h+=`&lt;rect  x=&quot;-120&quot; width=&quot;1840&quot; height=&quot;560&quot; fill=&quot;url(#fg)&quot;/&gt;`; h+=`&lt;g transform=&quot;translate(${MAIN.x-CX*MAIN.s},${MAIN.y-284*MAIN.s}) scale(${MAIN.s})&quot;&gt;${scene(0)}&lt;/g&gt;`+LK; LK=&#x27;&#x27;;
+  [[&#x27;Capture&#x27;,330,140],[&#x27;Signal&#x27;,830,40],[&#x27;Alignment&#x27;,1330,150],[&#x27;Attention&#x27;,1160,386],[&#x27;Proof&#x27;,830,214]].forEach(([t,x,y])=&gt;{const [a,b]=at(MAIN,x,y),w=t.length*10.5+30;
+   h+=`&lt;g transform=&quot;translate(${a.toFixed(1)},${b.toFixed(1)})&quot;&gt;&lt;rect x=&quot;${-w/2}&quot; y=&quot;-16&quot; width=&quot;${w}&quot; height=&quot;32&quot; rx=&quot;16&quot; fill=&quot;${SAN[1]}&quot;/&gt;&lt;text class=&quot;st&quot; y=&quot;6&quot; fill=&quot;${t==&#x27;Proof&#x27;?&#x27;#0d1a2e&#x27;:COP[2]}&quot;&gt;${t}&lt;/text&gt;&lt;/g&gt;`});
+}
+// ---- intelligence layer: after the loops connect, bronze light rises out of every Proof into a layer above the network
+if(false){const T0=7.4,L={x:800,y:78,rx:640,ry:70};
+ let g=`&lt;defs&gt;&lt;radialGradient id=&quot;ig&quot; cx=&quot;.5&quot; cy=&quot;.5&quot; r=&quot;.5&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;#e0a37c&quot; stop-opacity=&quot;.42&quot;/&gt;&lt;stop offset=&quot;.6&quot; stop-color=&quot;#b06842&quot; stop-opacity=&quot;.22&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#b06842&quot; stop-opacity=&quot;0&quot;/&gt;&lt;/radialGradient&gt;&lt;linearGradient id=&quot;bm&quot; x1=&quot;0&quot; y1=&quot;1&quot; x2=&quot;0&quot; y2=&quot;0&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;#e0a37c&quot; stop-opacity=&quot;.0&quot;/&gt;&lt;stop offset=&quot;.25&quot; stop-color=&quot;#e0a37c&quot; stop-opacity=&quot;.55&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#e0a37c&quot; stop-opacity=&quot;.05&quot;/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;`;
+ // beams and rising sparks from each Proof
+ [MAIN,...SAT].forEach((Lp,i)=&gt;{const [x,y]=P(Lp),top=L.y+L.ry*.55,w=i?6:12;
+  g+=`&lt;rect x=&quot;${(x-w/2).toFixed(1)}&quot; y=&quot;${top}&quot; width=&quot;${w}&quot; height=&quot;${(y-top).toFixed(1)}&quot; fill=&quot;url(#bm)&quot; opacity=&quot;0&quot;&gt;&lt;animate attributeName=&quot;opacity&quot; from=&quot;0&quot; to=&quot;1&quot; begin=&quot;${T0+i*.15}s&quot; dur=&quot;1s&quot; fill=&quot;freeze&quot;/&gt;&lt;animate attributeName=&quot;opacity&quot; values=&quot;1;.55;1&quot; begin=&quot;${T0+1.2+i*.15}s&quot; dur=&quot;2.4s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;/rect&gt;`;
+  for(let j=0;j&lt;4;j++){const st=(T0+.3+i*.15+j*.55).toFixed(2);
+   g+=`&lt;circle cx=&quot;${x.toFixed(1)}&quot; cy=&quot;${y.toFixed(1)}&quot; r=&quot;${i?2.6:3.6}&quot; fill=&quot;#f0c3a0&quot; opacity=&quot;0&quot;&gt;&lt;set attributeName=&quot;opacity&quot; to=&quot;1&quot; begin=&quot;${st}s&quot; fill=&quot;freeze&quot;/&gt;&lt;animate attributeName=&quot;cy&quot; from=&quot;${y.toFixed(1)}&quot; to=&quot;${top}&quot; begin=&quot;${st}s&quot; dur=&quot;2.2s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;animate attributeName=&quot;opacity&quot; values=&quot;0;1;1;0&quot; keyTimes=&quot;0;.15;.8;1&quot; begin=&quot;${(+st+0.01).toFixed(2)}s&quot; dur=&quot;2.2s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;/circle&gt;`}});
+ // the layer: glow, rim and a mesh of nodes
+ let m=`&lt;ellipse cx=&quot;${L.x}&quot; cy=&quot;${L.y}&quot; rx=&quot;${L.rx}&quot; ry=&quot;${L.ry}&quot; fill=&quot;url(#ig)&quot;/&gt;&lt;ellipse cx=&quot;${L.x}&quot; cy=&quot;${L.y}&quot; rx=&quot;${L.rx*.82}&quot; ry=&quot;${L.ry*.82}&quot; fill=&quot;none&quot; stroke=&quot;#e0a37c&quot; stroke-opacity=&quot;.45&quot; stroke-width=&quot;1.6&quot; stroke-dasharray=&quot;2 7&quot;/&gt;`;
+ let seed=7;const rnd=()=&gt;(seed=(seed*9301+49297)%233280)/233280;
+ m=`&lt;ellipse cx=&quot;${L.x}&quot; cy=&quot;${L.y+6}&quot; rx=&quot;${L.rx*.8}&quot; ry=&quot;${L.ry*.8}&quot; fill=&quot;#b06842&quot; opacity=&quot;.35&quot; filter=&quot;url(#bl)&quot;/&gt;`+m;
+ const NU=22,NV=7,G2=[];for(let a=0;a&lt;=NU;a++){G2[a]=[];for(let b=0;b&lt;=NV;b++){const u=a/NU*2-1,v=b/NV*2-1,x=L.x+u*L.rx*(.85+.15*(v+1)/2),y=L.y+v*L.ry;G2[a][b]=(u*u+v*v&lt;=.9)?[x+(rnd()-.5)*10,y+(rnd()-.5)*4]:null}}
+ const N=[],E=new Set();
+ for(let a=0;a&lt;=NU;a++)for(let b=0;b&lt;=NV;b++){const q=G2[a][b];if(!q)continue;N.push(q);
+  [[1,0],[0,1],[1,1],[1,-1]].forEach(([da,db],k)=&gt;{const r=G2[a+da]&amp;&amp;G2[a+da][b+db];if(r&amp;&amp;(k&lt;2||rnd()&lt;.35))E.add(JSON.stringify([q,r]))})}
+ const ED=[...E].map(e=&gt;JSON.parse(e));
+ ED.forEach(([a,b])=&gt;{m+=`&lt;line x1=&quot;${a[0].toFixed(1)}&quot; y1=&quot;${a[1].toFixed(1)}&quot; x2=&quot;${b[0].toFixed(1)}&quot; y2=&quot;${b[1].toFixed(1)}&quot; stroke=&quot;#e0a37c&quot; stroke-width=&quot;1.2&quot; stroke-opacity=&quot;.4&quot;&gt;&lt;animate attributeName=&quot;stroke-opacity&quot; values=&quot;.2;.65;.2&quot; dur=&quot;${(2+rnd()*2).toFixed(1)}s&quot; begin=&quot;${(-rnd()*3).toFixed(1)}s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;/line&gt;`});
+ N.forEach(([x,y])=&gt;{const d=(1.6+rnd()*2).toFixed(1),o=(-rnd()*3).toFixed(1);m+=`&lt;circle cx=&quot;${x.toFixed(1)}&quot; cy=&quot;${y.toFixed(1)}&quot; r=&quot;${(1.8+rnd()*2).toFixed(1)}&quot; fill=&quot;#f0c3a0&quot;&gt;&lt;animate attributeName=&quot;opacity&quot; values=&quot;.3;1;.3&quot; dur=&quot;${d}s&quot; begin=&quot;${o}s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;/circle&gt;`});
+ // pulses travelling across the mesh
+ ED.filter((e,k)=&gt;k%5==0).forEach(([a,b])=&gt;{m+=`&lt;circle r=&quot;2.4&quot; fill=&quot;#fff4ea&quot;&gt;&lt;animateMotion dur=&quot;${(1.4+rnd()).toFixed(1)}s&quot; begin=&quot;${(-rnd()*2).toFixed(1)}s&quot; repeatCount=&quot;indefinite&quot; path=&quot;M${a[0].toFixed(1)},${a[1].toFixed(1)} L${b[0].toFixed(1)},${b[1].toFixed(1)}&quot;/&gt;&lt;/circle&gt;`});
+ g+=`&lt;g opacity=&quot;0&quot;&gt;&lt;animate attributeName=&quot;opacity&quot; from=&quot;0&quot; to=&quot;1&quot; begin=&quot;${T0+.6}s&quot; dur=&quot;1.6s&quot; fill=&quot;freeze&quot;/&gt;&lt;g transform=&quot;translate(0,230)&quot;&gt;&lt;animateTransform attributeName=&quot;transform&quot; type=&quot;translate&quot; from=&quot;0,230&quot; to=&quot;0,0&quot; begin=&quot;${T0+.6}s&quot; dur=&quot;2.4s&quot; fill=&quot;freeze&quot; calcMode=&quot;spline&quot; keyTimes=&quot;0;1&quot; keySplines=&quot;.2 .7 .3 1&quot;/&gt;${m}&lt;/g&gt;&lt;/g&gt;`;
+ LK+=g}
+document.getElementById(&#x27;s&#x27;).innerHTML=h+LK;
+const sv=document.getElementById(&#x27;s&#x27;);
+if(Q.indexOf(&#x27;still&#x27;)&gt;-1){sv.setCurrentTime(14);sv.pauseAnimations()}
+const TM=Q.match(/[?&amp;]t=([\d.]+)/);if(TM){sv.setCurrentTime(+TM[1]);sv.pauseAnimations()}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+" sandbox="allow-scripts" scrolling="no" style="border:0;background:transparent;position:absolute; top:352px; left:128px; width:1000px; height:562px"></iframe>
+<p class="eyebrow rise">Sales strategy</p>
+<h2 class="rise d1" style="translate:0 -10px">Our customers bring us their partners through shared intelligence and enhanced reporting.</h2>
+<div class="row" style="gap:40px; flex:1">
+<div style="width:1000px; flex:0 0 auto"></div>
+<div class="rise d3" style="flex:1; display:flex; flex-direction:column; gap:22px; justify-content:center; padding-left:24px">
+<div style="display:flex; flex-direction:column; gap:14px"><img src="img/95a1a5afb571e91b37ffc333ad17d514.png" alt="Kunzman &amp; Associates" style="width:295px; height:56px; object-fit:contain"><p class="text">Our customer Kunzman, a rep agency, sends its suppliers reports from Minecart after its September 2026 launch.</p></div>
+<p class="arrow" style="align-self:flex-start; font-size:44px; line-height:1">↓</p>
+<div style="display:flex; flex-direction:column; gap:14px"><img src="img/71e5f252f4db613f05e655e8e7483cfd.png" alt="Racing &amp; Performance" style="width:301px; height:55px; object-fit:contain"><p class="text">Kunzman introduced us to Racing &amp; Performance, which signed a 12-month agreement in November 2026.</p></div>
+<p class="arrow" style="align-self:flex-start; font-size:44px; line-height:1">↓</p>
+<div style="display:flex; flex-direction:row; gap:20px; align-items:center"><p class="stat" style="flex:0 0 auto">3 deals</p><p class="text">suppliers Kunzman introduced are in proposal</p></div>
+</div></div>
+<img class="logo" src="img/b55f35f3a5489a1a047724c0e59065ac.png" alt="Tromml">
+<p class="pnum">10 / 13</p>
+
+</section>
+
+<section id="vision" data-transition="fade">
+<iframe class="rise d2" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Loop network visual&lt;/title&gt;&lt;style&gt;
+html,body{margin:0;background:transparent;overflow:hidden;height:100%}
+body.preview{background:#0d1a2e}
+svg{width:100%;height:100%;display:block;font-family:-apple-system,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif}
+.lb{fill:#e8edf3;font-size:22px;font-weight:600;letter-spacing:.3px;text-anchor:middle;paint-order:stroke;stroke:#0d1a2e;stroke-width:7px;stroke-linejoin:round}
+.st{font-size:18px;font-weight:700;text-anchor:middle}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;svg id=&quot;s&quot; viewBox=&quot;-20 0 1640 920&quot; style=&quot;mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)&quot;&gt;&lt;/svg&gt;&lt;script&gt;
+// Loop network visual, December 14, 2026.
+// The main loop (current customer) is the same isometric scene as loop-visual.html, with Capture, Signal,
+// Alignment, Attention and Proof, large at the bottom. Proof arcs out from its center to five smaller loops set
+// back in an arch; each starts its own copy of the 3D loop, and neighbors connect to each other through their Proof. Plays once (about 9 seconds) and keeps rotating.
+// Opened on its own it shows on navy; ?embed keeps it transparent. ?nolayer leaves out the intelligence layer. ?still shows the finished state. ?t=9 freezes at second 9.
+var Q=location.search;if(Q.indexOf(&#x27;preview&#x27;)&gt;-1||(window.top===window&amp;&amp;Q.indexOf(&#x27;embed&#x27;)&lt;0))document.body.className=&#x27;preview&#x27;;
+// ---- the loop scene, from loop-visual.html (scene coordinates: ring centered at 830,268; Proof at 830,284)
+const OX=62,OY=372,HW=22,HH=11,UZ=22;
+const px=(x,y,z)=&gt;[OX+(x-y)*HW,OY+(x+y)*HH-z*UZ];
+const pt=(x,y,z)=&gt;px(x,y,z).join(&#x27;,&#x27;);
+const G=(a,b)=&gt;{const u=(a-OX)/HW,v=(b-OY)/HH;return[(u+v)/2,(v-u)/2]};
+const cn=(a,b,w,d)=&gt;{const[x,y]=G(a,b);return[x-w/2,y-d/2]};
+const NAV=[&#x27;#24395a&#x27;,&#x27;#1a2d47&#x27;,&#x27;#142237&#x27;],SAN=[&#x27;#e8edf3&#x27;,&#x27;#cdd5de&#x27;,&#x27;#8494a7&#x27;],COP=[&#x27;#b06842&#x27;,&#x27;#8f5232&#x27;,&#x27;#74422a&#x27;],DRK=[&#x27;#142237&#x27;,&#x27;#0a1626&#x27;,&#x27;#08121f&#x27;],LIT=[&#x27;#e8edf3&#x27;,&#x27;#cdd5de&#x27;,&#x27;#b9c3cf&#x27;];
+const box=(x,y,z,a,b,c,m)=&gt;`&lt;polygon points=&quot;${pt(x,y,z+c)} ${pt(x+a,y,z+c)} ${pt(x+a,y+b,z+c)} ${pt(x,y+b,z+c)}&quot; fill=&quot;${m[0]}&quot;/&gt;&lt;polygon points=&quot;${pt(x,y+b,z)} ${pt(x+a,y+b,z)} ${pt(x+a,y+b,z+c)} ${pt(x,y+b,z+c)}&quot; fill=&quot;${m[1]}&quot;/&gt;&lt;polygon points=&quot;${pt(x+a,y,z)} ${pt(x+a,y+b,z)} ${pt(x+a,y+b,z+c)} ${pt(x+a,y,z+c)}&quot; fill=&quot;${m[2]}&quot;/&gt;`;
+const face=(x,y,z,b,c,col)=&gt;`&lt;polygon points=&quot;${pt(x,y,z)} ${pt(x,y+b,z)} ${pt(x,y+b,z+c)} ${pt(x,y,z+c)}&quot; fill=&quot;${col}&quot;/&gt;`;
+const fy=(x,y,z,a,c,col,o=1)=&gt;`&lt;polygon points=&quot;${pt(x,y,z)} ${pt(x+a,y,z)} ${pt(x+a,y,z+c)} ${pt(x,y,z+c)}&quot; fill=&quot;${col}&quot; fill-opacity=&quot;${o}&quot;/&gt;`;
+const M=s=&gt;`&lt;g transform=&quot;translate(${-OX},${-OY})&quot;&gt;${s}&lt;/g&gt;`;
+const pp=(x,y,t,hm)=&gt;box(x,y,0,.6,.6,.5,DRK)+box(x,y,.5,.6,.6,.6,t)+box(x+.1,y+.1,1.1,.4,.4,.4,hm);
+const arm=(x,y,t)=&gt;box(x+.23,y,.75,.14,.3,.15,t);
+const shop=(x,y)=&gt;box(x,y,0,3.6,3.2,1.6,NAV)+face(x+3.6,y+.7,0,1.9,1.1,DRK[2])+box(x+3.6,y+.5,1.1,.5,2.3,.18,COP)+box(x-.1,y-.1,1.6,3.8,3.4,.25,SAN);
+const pair=(x,y,o)=&gt;{const[bx,by]=px(x+.3,y+.9,2.5);return pp(x,y,COP,SAN)+arm(x,y+.6,COP)+arm(x,y+.9,NAV)+pp(x,y+1.2,NAV,LIT)+`&lt;g transform=&quot;translate(${bx},${by})&quot; opacity=&quot;0&quot;&gt;&lt;animate attributeName=&quot;opacity&quot; dur=&quot;4.4s&quot; begin=&quot;${-o}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;0;.85;.85;0;0&quot; keyTimes=&quot;0;.15;.55;.75;1&quot;/&gt;&lt;polygon points=&quot;-3,8 3,8 0,13&quot; fill=&quot;#e8edf3&quot;/&gt;&lt;rect x=&quot;-17&quot; y=&quot;-9&quot; width=&quot;34&quot; height=&quot;18&quot; rx=&quot;9&quot; fill=&quot;#e8edf3&quot;/&gt;${[-8,0,8].map(c=&gt;`&lt;circle cx=&quot;${c}&quot; cy=&quot;0&quot; r=&quot;2.4&quot; fill=&quot;#1a2d47&quot;/&gt;`).join(&#x27;&#x27;)}&lt;/g&gt;`};
+const phn=(x,y)=&gt;box(x,y,0,.7,.5,.35,NAV)+box(x+.12,y+.1,.35,.46,.2,.95,DRK)+fy(x+.17,y+.3,.45,.36,.75,COP[0])+fy(x+.24,y+.3,.98,.22,.08,LIT[0])+fy(x+.24,y+.3,.78,.22,.08,LIT[0]);
+const srv=(x,y)=&gt;box(x,y,0,1.4,1.4,2.3,DRK)+[0,1,2,3,4].map(k=&gt;fy(x+.15,y+1.4,.3+k*.42,1.1,.16,NAV[1])+face(x+1.4,y+.15,.3+k*.42,1.1,.16,NAV[2])+fy(x+1,y+1.4,.35+k*.42,.12,.07,COP[0])).join(&#x27;&#x27;);
+const cub=(c,s,f)=&gt;M(box(-s/2,-s/2,.1,s,s,s,c)+(f?box(-.13,-.13,.1+s,.26,.26,.14,COP):&#x27;&#x27;));
+const stm=(sx,sy,dx,dy,c,f,k,o)=&gt;`&lt;g transform=&quot;translate(${sx},${sy})&quot;&gt;&lt;g&gt;&lt;animateMotion dur=&quot;2.4s&quot; begin=&quot;${-(k*.8+o)}s&quot; repeatCount=&quot;indefinite&quot; path=&quot;M0,0L${dx},${dy}&quot;/&gt;&lt;animate attributeName=&quot;opacity&quot; dur=&quot;2.4s&quot; begin=&quot;${-(k*.8+o)}s&quot; repeatCount=&quot;indefinite&quot; values=&quot;0;1;1;0&quot; keyTimes=&quot;0;.15;.8;1&quot;/&gt;${cub(c,.5,f)}&lt;/g&gt;&lt;/g&gt;`;
+const lst=(x,y)=&gt;box(x,y,0,2.6,.6,.3,NAV)+box(x+.1,y+.25,.3,2.4,.1,1.9,LIT)+fy(x+.35,y+.35,1.85,1.9,.18,DRK[1],.7)+fy(x+.35,y+.35,1.3,1.9,.3,COP[1])+fy(x+.35,y+.35,.8,1.9,.18,DRK[1],.7);
+const MON=(mx,my,mz)=&gt;box(mx+.9,my,.9,.6,.12,.16,LIT)+box(mx,my,mz,2.4,.12,1.2,LIT)+fy(mx+.1,my+.12,mz+.1,2.2,1,DRK[2])+[.75,.5,.25].map(z=&gt;fy(mx+.25,my+.12,mz+z,1.8,.09,&#x27;#e8edf3&#x27;,.35)).join(&#x27;&#x27;);
+const prf=(x,y)=&gt;{const sx=x+.2,sy=y+.5,f=y=&gt;pt(sx+y[0],sy+.1,.35+y[1]);return box(x,y,0,1.8,1.2,.35,NAV)+box(sx,sy,.35,1.4,.1,1.8,SAN)+[1.45,1.2,.95].map(z=&gt;fy(sx+.2,sy+.1,.35+z,1,.12,LIT[0])).join(&#x27;&#x27;)+`&lt;path d=&quot;M${f([.35,.7])} L${f([.6,.45])} L${f([1.1,1.05])}&quot; fill=&quot;none&quot; stroke=&quot;${COP[1]}&quot; stroke-width=&quot;4.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;`};
+const CX=830,CY=268,RX=500,RY=112,k=.5523,r=v=&gt;Math.round(v);
+const ring=`M${CX-RX},${CY}C${CX-RX},${r(CY-RY*k)} ${r(CX-RX*k)},${CY-RY} ${CX},${CY-RY}C${r(CX+RX*k)},${CY-RY} ${CX+RX},${r(CY-RY*k)} ${CX+RX},${CY}C${CX+RX},${r(CY+RY*k)} ${r(CX+RX*k)},${CY+RY} ${CX},${CY+RY}C${r(CX-RX*k)},${CY+RY} ${CX-RX},${r(CY+RY*k)} ${CX-RX},${CY}Z`;
+const [sx0,sy0]=cn(288,224,3.6,3.2),[px0,py0]=[sx0+4.5,sy0+.6];
+const [vx,vy]=cn(830,132,1.4,1.4);
+const [lx,ly]=cn(1030,344,2.6,.6),[rx,ry]=G(950,350);
+const [dx,dy]=cn(1330,262,3.2,1.3),[qx,qy]=cn(830,284,1.8,1.2);
+function scene(o){let h=`&lt;ellipse cx=&quot;${CX}&quot; cy=&quot;${CY+95}&quot; rx=&quot;${RX+120}&quot; ry=&quot;${RY+80}&quot; fill=&quot;#03070d&quot; opacity=&quot;.55&quot; filter=&quot;url(#bl)&quot;/&gt;&lt;ellipse cx=&quot;${CX}&quot; cy=&quot;${CY+42}&quot; rx=&quot;${RX+90}&quot; ry=&quot;${RY+70}&quot; fill=&quot;#0b1625&quot;/&gt;&lt;rect x=&quot;${CX-RX-90}&quot; y=&quot;${CY+10}&quot; width=&quot;${2*RX+180}&quot; height=&quot;32&quot; fill=&quot;#0b1625&quot;/&gt;&lt;ellipse cx=&quot;${CX}&quot; cy=&quot;${CY+10}&quot; rx=&quot;${RX+90}&quot; ry=&quot;${RY+70}&quot; fill=&quot;#1c3050&quot; stroke=&quot;#e8edf3&quot; stroke-opacity=&quot;.18&quot; stroke-width=&quot;2.5&quot;/&gt;`;
+ h+=`&lt;path d=&quot;${ring}&quot; fill=&quot;none&quot; stroke=&quot;#e8edf3&quot; stroke-opacity=&quot;.5&quot; stroke-width=&quot;2.5&quot; stroke-dasharray=&quot;12 14&quot;/&gt;`;
+ [[330,268],[830,156],[1330,268],[830,380]].forEach(a=&gt;h+=`&lt;path d=&quot;M${a[0]},${a[1]}L830,284&quot; stroke=&quot;#e8edf3&quot; stroke-opacity=&quot;.3&quot; stroke-width=&quot;2&quot; stroke-dasharray=&quot;4 9&quot;/&gt;`);
+ h+=srv(vx,vy)+[0,1,2].map(k=&gt;stm(...px(vx+.7,vy+3.6,0),48,-24,NAV,k==1,k,o)).join(&#x27;&#x27;)+[0,1,2].map(k=&gt;stm(...px(vx+1.5,vy+.7,0),53,26,COP,0,k,o)).join(&#x27;&#x27;);
+ h+=shop(sx0,sy0)+lst(lx,ly);
+ h+=box(dx,dy,0,2.6,1.2,.9,NAV)+MON(dx+.3,dy+.4,1.05)+box(dx+2.3,dy+.5,.9,.7,.5,.1,SAN)+box(dx+2.4,dy+.6,1,.5,.1,.04,COP)+pp(dx+2.9,dy-1.3,NAV,LIT);
+ h+=prf(qx,qy)+pair(px0,py0,o)+phn(px0+1,py0-.1);
+ h+=pp(rx,ry,COP,SAN)+arm(rx,ry+.6,COP)+box(rx+.12,ry+.9,.65,.36,.14,.62,DRK)+fy(rx+.16,ry+1.04,.7,.28,.5,COP[0]);
+ h+=`&lt;g&gt;&lt;animateMotion dur=&quot;12s&quot; begin=&quot;${-o}s&quot; repeatCount=&quot;indefinite&quot; path=&quot;${ring}&quot; keyPoints=&quot;0;.25;.5;.75;1&quot; keyTimes=&quot;0;.25;.5;.75;1&quot; calcMode=&quot;spline&quot; keySplines=&quot;${Array(4).fill(&#x27;.5 0 .5 1&#x27;).join(&#x27;;&#x27;)}&quot;/&gt;&lt;polygon points=&quot;-18,0 0,-9 18,0 0,9&quot; fill=&quot;#0d1a2e&quot; opacity=&quot;.45&quot;/&gt;&lt;g transform=&quot;translate(0,-8)&quot;&gt;${cub(COP,.7)}&lt;/g&gt;&lt;/g&gt;`;
+ return h}
+// ---- the network
+const W=&#x27;#e8edf3&#x27;,B=&#x27;#b06842&#x27;,BL=&#x27;#e0a37c&#x27;;
+const MAIN={n:&#x27;&#x27;,x:800,y:672,s:.8};
+const SAT=[ // smaller toward the back for depth
+ {x:205,y:430,s:.34,f:.95},{x:470,y:250,s:.22,f:.82},{x:800,y:178,s:.16,f:.72},{x:1130,y:250,s:.22,f:.82},{x:1395,y:430,s:.34,f:.95}];
+const at=(L,x,y)=&gt;[L.x+L.s*(x-CX),L.y+L.s*(y-284)];
+const on=t=&gt;`&lt;set attributeName=&quot;opacity&quot; to=&quot;1&quot; begin=&quot;${t}s&quot; fill=&quot;freeze&quot;/&gt;`;
+const fadeIn=(t,d=.7)=&gt;`&lt;animate attributeName=&quot;opacity&quot; from=&quot;0&quot; to=&quot;1&quot; begin=&quot;${t}s&quot; dur=&quot;${d}s&quot; fill=&quot;freeze&quot;/&gt;`;
+const HZ=70;
+let h=`&lt;defs&gt;&lt;filter id=&quot;bl&quot; x=&quot;-20%&quot; y=&quot;-50%&quot; width=&quot;140%&quot; height=&quot;200%&quot;&gt;&lt;feGaussianBlur stdDeviation=&quot;14&quot;/&gt;&lt;/filter&gt;&lt;linearGradient id=&quot;hz&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;#2a4166&quot; stop-opacity=&quot;0&quot;/&gt;&lt;stop offset=&quot;.45&quot; stop-color=&quot;#2a4166&quot; stop-opacity=&quot;.55&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#2a4166&quot; stop-opacity=&quot;0&quot;/&gt;&lt;/linearGradient&gt;&lt;linearGradient id=&quot;fg&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;#0d1a2e&quot; stop-opacity=&quot;.6&quot;/&gt;&lt;stop offset=&quot;.55&quot; stop-color=&quot;#0d1a2e&quot; stop-opacity=&quot;.25&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#0d1a2e&quot; stop-opacity=&quot;0&quot;/&gt;&lt;/linearGradient&gt;&lt;linearGradient id=&quot;gf&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;#fff&quot; stop-opacity=&quot;0&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#fff&quot; stop-opacity=&quot;1&quot;/&gt;&lt;/linearGradient&gt;&lt;mask id=&quot;gm&quot;&gt;&lt;rect y=&quot;${HZ}&quot;  x=&quot;-120&quot; width=&quot;1840&quot; height=&quot;${900-HZ}&quot; fill=&quot;url(#gf)&quot;/&gt;&lt;/mask&gt;&lt;/defs&gt;`;
+h+=`&lt;rect y=&quot;${HZ-60}&quot;  x=&quot;-120&quot; width=&quot;1840&quot; height=&quot;140&quot; fill=&quot;url(#hz)&quot;/&gt;&lt;g mask=&quot;url(#gm)&quot; stroke=&quot;#e8edf3&quot; stroke-opacity=&quot;.13&quot; stroke-width=&quot;1.2&quot;&gt;`;
+for(let i=-30;i&lt;=30;i++)h+=`&lt;line x1=&quot;800&quot; y1=&quot;${HZ}&quot; x2=&quot;${800+i*170}&quot; y2=&quot;900&quot;/&gt;`;
+for(let z=1;z&lt;40;z++){const y=HZ+830/(z*.55+.45);if(y&lt;900)h+=`&lt;line x1=&quot;0&quot; y1=&quot;${y.toFixed(1)}&quot; x2=&quot;1600&quot; y2=&quot;${y.toFixed(1)}&quot;/&gt;`}
+h+=&#x27;&lt;/g&gt;&#x27;;
+let LK=&#x27;&#x27;;
+// links between proofs: main to each organization, then organization to organization
+const links=[];SAT.forEach((s,k)=&gt;links.push({a:MAIN,b:s,t:1.2+k*.7}));
+for(let k=0;k&lt;4;k++)links.push({a:SAT[k],b:SAT[k+1],t:5.2+k*.3,lift:55});
+const P=L=&gt;at(L,830,262);
+links.forEach((l,i)=&gt;{const a=P(l.a),b=P(l.b),lift=l.lift||210,mx=(a[0]+b[0])/2,my=Math.min(a[1],b[1])-lift,p=`M${a[0].toFixed(1)},${a[1].toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)}`;
+ const draw=`&lt;animate attributeName=&quot;stroke-dashoffset&quot; from=&quot;1&quot; to=&quot;0&quot; begin=&quot;${l.t}s&quot; dur=&quot;.8s&quot; fill=&quot;freeze&quot;/&gt;`;
+ LK+=`&lt;g opacity=&quot;0&quot;&gt;${on(l.t)}&lt;path d=&quot;${p}&quot; pathLength=&quot;1&quot; stroke-dasharray=&quot;1 1&quot; stroke-dashoffset=&quot;1&quot; fill=&quot;none&quot; stroke=&quot;${B}&quot; stroke-width=&quot;8&quot; stroke-linecap=&quot;round&quot;&gt;${draw}&lt;/path&gt;&lt;path d=&quot;${p}&quot; pathLength=&quot;1&quot; stroke-dasharray=&quot;1 1&quot; stroke-dashoffset=&quot;1&quot; fill=&quot;none&quot; stroke=&quot;#0d1a2e&quot; stroke-width=&quot;3.2&quot; stroke-linecap=&quot;round&quot;&gt;${draw}&lt;/path&gt;&lt;/g&gt;`;
+ const D=(2.6+(i%3)*.4).toFixed(1);
+ for(let j=0;j&lt;2;j++){const st=(l.t+.8+j*D/2).toFixed(2);
+  LK+=`&lt;circle r=&quot;3.6&quot; fill=&quot;${BL}&quot; opacity=&quot;0&quot;&gt;${on(st)}&lt;animateMotion dur=&quot;${D}s&quot; begin=&quot;${st}s&quot; repeatCount=&quot;indefinite&quot; path=&quot;${p}&quot;/&gt;&lt;/circle&gt;`;
+  if(i&gt;=5){const s2=(+st+D/4).toFixed(2);LK+=`&lt;circle r=&quot;3.6&quot; fill=&quot;${BL}&quot; opacity=&quot;0&quot;&gt;${on(s2)}&lt;animateMotion dur=&quot;${D}s&quot; begin=&quot;${s2}s&quot; repeatCount=&quot;indefinite&quot; path=&quot;${p}&quot; keyPoints=&quot;1;0&quot; keyTimes=&quot;0;1&quot;/&gt;&lt;/circle&gt;`}}});
+// organizations: small loops in an arch behind the main loop; each starts when proof reaches it (farthest drawn first)
+const order=[2,1,3,0,4,-1];
+order.forEach(k=&gt;{if(k&lt;0){MAINDRAW();return}const s=SAT[k],t=1.2+k*.7+.8,[cx,cy]=P(s);
+ h+=`&lt;g opacity=&quot;0&quot;&gt;${fadeIn(t)}&lt;g opacity=&quot;${s.f}&quot; transform=&quot;translate(${s.x-CX*s.s},${s.y-284*s.s}) scale(${s.s})&quot;&gt;${scene(1.7*k+.9)}&lt;/g&gt;&lt;/g&gt;`;
+ h+=`&lt;ellipse cx=&quot;${cx}&quot; cy=&quot;${cy+20*s.s}&quot; rx=&quot;10&quot; ry=&quot;5&quot; fill=&quot;none&quot; stroke=&quot;${BL}&quot; stroke-width=&quot;3&quot; opacity=&quot;0&quot;&gt;&lt;animate attributeName=&quot;rx&quot; from=&quot;10&quot; to=&quot;${s.s*560}&quot; begin=&quot;${t}s&quot; dur=&quot;1.1s&quot; fill=&quot;freeze&quot;/&gt;&lt;animate attributeName=&quot;ry&quot; from=&quot;5&quot; to=&quot;${s.s*140}&quot; begin=&quot;${t}s&quot; dur=&quot;1.1s&quot; fill=&quot;freeze&quot;/&gt;&lt;animate attributeName=&quot;opacity&quot; values=&quot;0;.9;0&quot; keyTimes=&quot;0;.1;1&quot; begin=&quot;${t}s&quot; dur=&quot;1.1s&quot; fill=&quot;freeze&quot;/&gt;&lt;/ellipse&gt;`;
+});
+function MAINDRAW(){ h+=`&lt;rect  x=&quot;-120&quot; width=&quot;1840&quot; height=&quot;560&quot; fill=&quot;url(#fg)&quot;/&gt;`; h+=`&lt;g transform=&quot;translate(${MAIN.x-CX*MAIN.s},${MAIN.y-284*MAIN.s}) scale(${MAIN.s})&quot;&gt;${scene(0)}&lt;/g&gt;`+LK; LK=&#x27;&#x27;;
+  [[&#x27;Capture&#x27;,330,140],[&#x27;Signal&#x27;,830,40],[&#x27;Alignment&#x27;,1330,150],[&#x27;Attention&#x27;,1160,386],[&#x27;Proof&#x27;,830,214]].forEach(([t,x,y])=&gt;{const [a,b]=at(MAIN,x,y),w=t.length*10.5+30;
+   h+=`&lt;g transform=&quot;translate(${a.toFixed(1)},${b.toFixed(1)})&quot;&gt;&lt;rect x=&quot;${-w/2}&quot; y=&quot;-16&quot; width=&quot;${w}&quot; height=&quot;32&quot; rx=&quot;16&quot; fill=&quot;${SAN[1]}&quot;/&gt;&lt;text class=&quot;st&quot; y=&quot;6&quot; fill=&quot;${t==&#x27;Proof&#x27;?&#x27;#0d1a2e&#x27;:COP[2]}&quot;&gt;${t}&lt;/text&gt;&lt;/g&gt;`});
+}
+// ---- intelligence layer: after the loops connect, bronze light rises out of every Proof into a layer above the network
+if(Q.indexOf(&#x27;nolayer&#x27;)&lt;0){const T0=7.4,L={x:800,y:78,rx:640,ry:70};
+ let g=`&lt;defs&gt;&lt;radialGradient id=&quot;ig&quot; cx=&quot;.5&quot; cy=&quot;.5&quot; r=&quot;.5&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;#e0a37c&quot; stop-opacity=&quot;.42&quot;/&gt;&lt;stop offset=&quot;.6&quot; stop-color=&quot;#b06842&quot; stop-opacity=&quot;.22&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#b06842&quot; stop-opacity=&quot;0&quot;/&gt;&lt;/radialGradient&gt;&lt;linearGradient id=&quot;bm&quot; x1=&quot;0&quot; y1=&quot;1&quot; x2=&quot;0&quot; y2=&quot;0&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;#e0a37c&quot; stop-opacity=&quot;.0&quot;/&gt;&lt;stop offset=&quot;.25&quot; stop-color=&quot;#e0a37c&quot; stop-opacity=&quot;.55&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#e0a37c&quot; stop-opacity=&quot;.05&quot;/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;`;
+ // beams and rising sparks from each Proof
+ [MAIN,...SAT].forEach((Lp,i)=&gt;{const [x,y]=P(Lp),top=L.y+L.ry*.55,w=i?6:12;
+  g+=`&lt;rect x=&quot;${(x-w/2).toFixed(1)}&quot; y=&quot;${top}&quot; width=&quot;${w}&quot; height=&quot;${(y-top).toFixed(1)}&quot; fill=&quot;url(#bm)&quot; opacity=&quot;0&quot;&gt;&lt;animate attributeName=&quot;opacity&quot; from=&quot;0&quot; to=&quot;1&quot; begin=&quot;${T0+i*.15}s&quot; dur=&quot;1s&quot; fill=&quot;freeze&quot;/&gt;&lt;animate attributeName=&quot;opacity&quot; values=&quot;1;.55;1&quot; begin=&quot;${T0+1.2+i*.15}s&quot; dur=&quot;2.4s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;/rect&gt;`;
+  for(let j=0;j&lt;4;j++){const st=(T0+.3+i*.15+j*.55).toFixed(2);
+   g+=`&lt;circle cx=&quot;${x.toFixed(1)}&quot; cy=&quot;${y.toFixed(1)}&quot; r=&quot;${i?2.6:3.6}&quot; fill=&quot;#f0c3a0&quot; opacity=&quot;0&quot;&gt;&lt;set attributeName=&quot;opacity&quot; to=&quot;1&quot; begin=&quot;${st}s&quot; fill=&quot;freeze&quot;/&gt;&lt;animate attributeName=&quot;cy&quot; from=&quot;${y.toFixed(1)}&quot; to=&quot;${top}&quot; begin=&quot;${st}s&quot; dur=&quot;2.2s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;animate attributeName=&quot;opacity&quot; values=&quot;0;1;1;0&quot; keyTimes=&quot;0;.15;.8;1&quot; begin=&quot;${(+st+0.01).toFixed(2)}s&quot; dur=&quot;2.2s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;/circle&gt;`}});
+ // the layer: glow, rim and a mesh of nodes
+ let m=`&lt;ellipse cx=&quot;${L.x}&quot; cy=&quot;${L.y}&quot; rx=&quot;${L.rx}&quot; ry=&quot;${L.ry}&quot; fill=&quot;url(#ig)&quot;/&gt;&lt;ellipse cx=&quot;${L.x}&quot; cy=&quot;${L.y}&quot; rx=&quot;${L.rx*.82}&quot; ry=&quot;${L.ry*.82}&quot; fill=&quot;none&quot; stroke=&quot;#e0a37c&quot; stroke-opacity=&quot;.45&quot; stroke-width=&quot;1.6&quot; stroke-dasharray=&quot;2 7&quot;/&gt;`;
+ let seed=7;const rnd=()=&gt;(seed=(seed*9301+49297)%233280)/233280;
+ m=`&lt;ellipse cx=&quot;${L.x}&quot; cy=&quot;${L.y+6}&quot; rx=&quot;${L.rx*.8}&quot; ry=&quot;${L.ry*.8}&quot; fill=&quot;#b06842&quot; opacity=&quot;.35&quot; filter=&quot;url(#bl)&quot;/&gt;`+m;
+ const NU=22,NV=7,G2=[];for(let a=0;a&lt;=NU;a++){G2[a]=[];for(let b=0;b&lt;=NV;b++){const u=a/NU*2-1,v=b/NV*2-1,x=L.x+u*L.rx*(.85+.15*(v+1)/2),y=L.y+v*L.ry;G2[a][b]=(u*u+v*v&lt;=.9)?[x+(rnd()-.5)*10,y+(rnd()-.5)*4]:null}}
+ const N=[],E=new Set();
+ for(let a=0;a&lt;=NU;a++)for(let b=0;b&lt;=NV;b++){const q=G2[a][b];if(!q)continue;N.push(q);
+  [[1,0],[0,1],[1,1],[1,-1]].forEach(([da,db],k)=&gt;{const r=G2[a+da]&amp;&amp;G2[a+da][b+db];if(r&amp;&amp;(k&lt;2||rnd()&lt;.35))E.add(JSON.stringify([q,r]))})}
+ const ED=[...E].map(e=&gt;JSON.parse(e));
+ ED.forEach(([a,b])=&gt;{m+=`&lt;line x1=&quot;${a[0].toFixed(1)}&quot; y1=&quot;${a[1].toFixed(1)}&quot; x2=&quot;${b[0].toFixed(1)}&quot; y2=&quot;${b[1].toFixed(1)}&quot; stroke=&quot;#e0a37c&quot; stroke-width=&quot;1.2&quot; stroke-opacity=&quot;.4&quot;&gt;&lt;animate attributeName=&quot;stroke-opacity&quot; values=&quot;.2;.65;.2&quot; dur=&quot;${(2+rnd()*2).toFixed(1)}s&quot; begin=&quot;${(-rnd()*3).toFixed(1)}s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;/line&gt;`});
+ N.forEach(([x,y])=&gt;{const d=(1.6+rnd()*2).toFixed(1),o=(-rnd()*3).toFixed(1);m+=`&lt;circle cx=&quot;${x.toFixed(1)}&quot; cy=&quot;${y.toFixed(1)}&quot; r=&quot;${(1.8+rnd()*2).toFixed(1)}&quot; fill=&quot;#f0c3a0&quot;&gt;&lt;animate attributeName=&quot;opacity&quot; values=&quot;.3;1;.3&quot; dur=&quot;${d}s&quot; begin=&quot;${o}s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;/circle&gt;`});
+ // pulses travelling across the mesh
+ ED.filter((e,k)=&gt;k%5==0).forEach(([a,b])=&gt;{m+=`&lt;circle r=&quot;2.4&quot; fill=&quot;#fff4ea&quot;&gt;&lt;animateMotion dur=&quot;${(1.4+rnd()).toFixed(1)}s&quot; begin=&quot;${(-rnd()*2).toFixed(1)}s&quot; repeatCount=&quot;indefinite&quot; path=&quot;M${a[0].toFixed(1)},${a[1].toFixed(1)} L${b[0].toFixed(1)},${b[1].toFixed(1)}&quot;/&gt;&lt;/circle&gt;`});
+ g+=`&lt;g opacity=&quot;0&quot;&gt;&lt;animate attributeName=&quot;opacity&quot; from=&quot;0&quot; to=&quot;1&quot; begin=&quot;${T0+.6}s&quot; dur=&quot;1.6s&quot; fill=&quot;freeze&quot;/&gt;&lt;g transform=&quot;translate(0,230)&quot;&gt;&lt;animateTransform attributeName=&quot;transform&quot; type=&quot;translate&quot; from=&quot;0,230&quot; to=&quot;0,0&quot; begin=&quot;${T0+.6}s&quot; dur=&quot;2.4s&quot; fill=&quot;freeze&quot; calcMode=&quot;spline&quot; keyTimes=&quot;0;1&quot; keySplines=&quot;.2 .7 .3 1&quot;/&gt;${m}&lt;/g&gt;&lt;/g&gt;`;
+ LK+=g}
+document.getElementById(&#x27;s&#x27;).innerHTML=h+LK;
+const sv=document.getElementById(&#x27;s&#x27;);sv.setCurrentTime(7.4);
+if(Q.indexOf(&#x27;still&#x27;)&gt;-1){sv.setCurrentTime(14);sv.pauseAnimations()}
+const TM=Q.match(/[?&amp;]t=([\d.]+)/);if(TM){sv.setCurrentTime(+TM[1]);sv.pauseAnimations()}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+" sandbox="allow-scripts" scrolling="no" style="border:0;background:transparent;position:absolute; top:400px; left:128px; width:930px; height:522px"></iframe>
+<iframe class="rise d3" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Loop steps panel&lt;/title&gt;&lt;style&gt;
+html,body{margin:0;background:transparent;overflow:hidden}
+body.preview{background:#0d1a2e}
+svg{width:100%;height:100%;display:block;font-family:-apple-system,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif}
+.t{fill:#e8edf3;font-size:28px;font-weight:700}
+.d{fill:#b9c3cf;font-size:24px}
+.n{fill:#0d1a2e;font-size:17px;font-weight:800;text-anchor:middle}
+.g{fill:#8494a7;font-size:15px;font-weight:700;letter-spacing:2.2px}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;svg id=&quot;s&quot; viewBox=&quot;0 0 694 522&quot;&gt;&lt;/svg&gt;&lt;script&gt;
+// Companion panel for the loop network GIFs (December 14, 2026). Five steps, read bottom to top
+// to match the animation: one field sales team at the bottom, supply chain intelligence at the top.
+// ?embed (or loaded in a frame) keeps the background transparent.
+var Q=location.search;if(Q.indexOf(&#x27;embed&#x27;)&lt;0&amp;&amp;window.top===window)document.body.className=&#x27;preview&#x27;;
+const B=&#x27;#b06842&#x27;,BL=&#x27;#e0a37c&#x27;,W=&#x27;#e8edf3&#x27;;
+const S=[ // bottom to top
+ [&#x27;Field sales teams&#x27;,&#x27;Reps capture what customers tell them.&#x27;],
+ [&#x27;The whole sales organization&#x27;,&#x27;Managers and leaders see the same signals.&#x27;],
+ [&#x27;Every team in the company&#x27;,&#x27;Product, marketing and finance hear it too.&#x27;],
+ [&#x27;Partners across the supply chain&#x27;,&#x27;Companies share proof with each other.&#x27;],
+ [&#x27;Supply chain intelligence&#x27;,&#x27;Everyone can use what the network learns.&#x27;]];
+const Y=[474,370,266,162,58],IX=80;
+let h=`&lt;defs&gt;&lt;radialGradient id=&quot;gl&quot; cx=&quot;.5&quot; cy=&quot;.5&quot; r=&quot;.5&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;${BL}&quot; stop-opacity=&quot;.55&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;${B}&quot; stop-opacity=&quot;0&quot;/&gt;&lt;/radialGradient&gt;&lt;/defs&gt;`;
+// spine
+h+=`&lt;line x1=&quot;${IX}&quot; y1=&quot;${Y[0]}&quot; x2=&quot;${IX}&quot; y2=&quot;${Y[4]}&quot; stroke=&quot;${B}&quot; stroke-width=&quot;8&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;line x1=&quot;${IX}&quot; y1=&quot;${Y[0]}&quot; x2=&quot;${IX}&quot; y2=&quot;${Y[4]}&quot; stroke=&quot;#0d1a2e&quot; stroke-width=&quot;3.2&quot; stroke-linecap=&quot;round&quot;/&gt;`;
+// icons: rings that grow with each step, then the bronze layer
+const ring=(cx,cy,rx,o=1)=&gt;`&lt;ellipse cx=&quot;${cx}&quot; cy=&quot;${cy}&quot; rx=&quot;${rx}&quot; ry=&quot;${rx*.42}&quot; fill=&quot;none&quot; stroke=&quot;${W}&quot; stroke-opacity=&quot;${.55*o}&quot; stroke-width=&quot;2.2&quot; stroke-dasharray=&quot;6 6&quot;/&gt;`;
+const plat=(cx,cy,rx)=&gt;`&lt;ellipse cx=&quot;${cx}&quot; cy=&quot;${cy+7}&quot; rx=&quot;${rx}&quot; ry=&quot;${rx*.42}&quot; fill=&quot;#0b1625&quot;/&gt;&lt;ellipse cx=&quot;${cx}&quot; cy=&quot;${cy}&quot; rx=&quot;${rx}&quot; ry=&quot;${rx*.42}&quot; fill=&quot;#1c3050&quot; stroke=&quot;${W}&quot; stroke-opacity=&quot;.2&quot; stroke-width=&quot;2&quot;/&gt;`;
+const proof=(cx,cy,s=1)=&gt;`&lt;g transform=&quot;translate(${cx},${cy}) scale(${s})&quot;&gt;&lt;polygon points=&quot;-9,2 7,-6 7,-30 -9,-22&quot; fill=&quot;${W}&quot; stroke=&quot;#08121f&quot; stroke-width=&quot;1&quot;/&gt;&lt;path d=&quot;M-5,-13 L-2,-11 L4,-20&quot; fill=&quot;none&quot; stroke=&quot;#8f5232&quot; stroke-width=&quot;2.6&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/g&gt;`;
+// 1 one small loop
+h+=plat(IX,Y[0],34)+ring(IX,Y[0],24)+proof(IX,Y[0]+4,.8);
+// 2 bigger loop
+h+=plat(IX,Y[1],46)+ring(IX,Y[1],34)+ring(IX,Y[1],20,.7)+proof(IX,Y[1]+4,.9);
+// 3 biggest loop
+h+=plat(IX,Y[2],56)+ring(IX,Y[2],44)+ring(IX,Y[2],30,.8)+ring(IX,Y[2],16,.6)+proof(IX,Y[2]+4,1);
+// 4 linked loops
+{const c=[[IX-36,Y[3]+14],[IX+36,Y[3]+14],[IX,Y[3]-20]];
+ h+=`&lt;path d=&quot;M${c[0][0]},${c[0][1]-12} Q${IX},${Y[3]-40} ${c[1][0]},${c[1][1]-12} M${c[0][0]},${c[0][1]-12} L${c[2][0]},${c[2][1]-12} L${c[1][0]},${c[1][1]-12}&quot; fill=&quot;none&quot; stroke=&quot;${B}&quot; stroke-width=&quot;3&quot;/&gt;`;
+ c.forEach(([x,y])=&gt;h+=plat(x,y,24)+proof(x,y+2,.55))}
+// 5 bronze layer
+{const cy=Y[4];h+=`&lt;ellipse cx=&quot;${IX}&quot; cy=&quot;${cy}&quot; rx=&quot;78&quot; ry=&quot;40&quot; fill=&quot;url(#gl)&quot;/&gt;`;
+ const pts=[];for(let a=-3;a&lt;=3;a++)for(let b=-1;b&lt;=1;b++){const x=IX+a*16+b*6,y=cy+b*12;if(((a*16)/62)**2+((b*12)/22)**2&lt;=1)pts.push([x,y])}
+ pts.forEach((p,i)=&gt;pts.forEach((q,j)=&gt;{if(j&gt;i&amp;&amp;Math.hypot(p[0]-q[0],p[1]-q[1])&lt;20)h+=`&lt;line x1=&quot;${p[0]}&quot; y1=&quot;${p[1]}&quot; x2=&quot;${q[0]}&quot; y2=&quot;${q[1]}&quot; stroke=&quot;${BL}&quot; stroke-opacity=&quot;.7&quot; stroke-width=&quot;1.4&quot;/&gt;`}));
+ pts.forEach(([x,y])=&gt;h+=`&lt;circle cx=&quot;${x}&quot; cy=&quot;${y}&quot; r=&quot;3&quot; fill=&quot;#f0c3a0&quot;/&gt;`)}
+// numbers and text
+S.forEach((s,i)=&gt;{const y=Y[i];
+ h+=`&lt;g transform=&quot;translate(176,${y-14})&quot;&gt;&lt;circle r=&quot;15&quot; fill=&quot;${i==4?BL:&#x27;#cdd5de&#x27;}&quot;/&gt;&lt;text class=&quot;n&quot; y=&quot;6&quot;&gt;${i+1}&lt;/text&gt;&lt;/g&gt;`;
+ h+=`&lt;text class=&quot;t&quot; x=&quot;206&quot; y=&quot;${y-5}&quot;&gt;${s[0]}&lt;/text&gt;`;
+ s.slice(1).forEach((l,k)=&gt;h+=`&lt;text class=&quot;d&quot; x=&quot;206&quot; y=&quot;${y+28+k*28}&quot;&gt;${l}&lt;/text&gt;`)});
+document.getElementById(&#x27;s&#x27;).innerHTML=h;
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+" sandbox="allow-scripts" scrolling="no" style="border:0;background:transparent;position:absolute; top:400px; left:1098px; width:694px; height:522px"></iframe>
+<p class="eyebrow rise" data-fit="shrink">PRODUCT VISION</p>
+<h2 class="rise d1">As more companies connect, Minecart’s picture of aftermarket commerce creates licensable data.</h2>
+<img class="logo" src="img/b55f35f3a5489a1a047724c0e59065ac.png" alt="Tromml">
+<p class="pnum">11 / 13</p>
+
+</section>
+
+<section id="team" data-transition="fade">
+  <iframe class="rise d2" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;html,body{margin:0;height:100%;background:transparent;overflow:hidden}svg{width:100%;height:100%;display:block;font-family:&quot;Space Grotesk&quot;,-apple-system,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif}.y{fill:#d08a55;font-size:28px;font-weight:700;text-anchor:middle}.l{fill:#cdd5de;font-size:24px;text-anchor:middle;font-family:Inter,-apple-system,Helvetica,Arial,sans-serif}.c{opacity:0;animation:pop .6s ease-out both}@keyframes pop{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;svg viewBox=&quot;0 0 640 160&quot;&gt;&lt;line x1=&quot;40&quot; y1=&quot;62&quot; x2=&quot;600&quot; y2=&quot;62&quot; stroke=&quot;#cbd5e1&quot; stroke-opacity=&quot;.18&quot; stroke-width=&quot;3&quot;/&gt;&lt;line x1=&quot;40&quot; y1=&quot;62&quot; x2=&quot;600&quot; y2=&quot;62&quot; stroke=&quot;#b06842&quot; stroke-width=&quot;3&quot; stroke-dasharray=&quot;560&quot; stroke-dashoffset=&quot;560&quot;&gt;&lt;animate attributeName=&quot;stroke-dashoffset&quot; from=&quot;560&quot; to=&quot;0&quot; dur=&quot;1.8s&quot; begin=&quot;.4s&quot; fill=&quot;freeze&quot;/&gt;&lt;/line&gt;&lt;g class=&quot;c&quot; style=&quot;animation-delay:0.5s&quot;&gt;&lt;text x=&quot;110&quot; y=&quot;34&quot; class=&quot;y&quot;&gt;2023&lt;/text&gt;&lt;circle cx=&quot;110&quot; cy=&quot;62&quot; r=&quot;10&quot; fill=&quot;#b06842&quot;/&gt;&lt;text x=&quot;110&quot; y=&quot;104&quot; class=&quot;l&quot;&gt;Techstars&lt;/text&gt;&lt;circle cx=&quot;110&quot; cy=&quot;62&quot; r=&quot;10&quot; fill=&quot;none&quot; stroke=&quot;#d08a55&quot; stroke-width=&quot;2&quot; opacity=&quot;0&quot;&gt;&lt;animate attributeName=&quot;r&quot; values=&quot;10;24&quot; dur=&quot;3s&quot; begin=&quot;3s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;animate attributeName=&quot;opacity&quot; values=&quot;.9;0&quot; dur=&quot;3s&quot; begin=&quot;3s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;/circle&gt;&lt;/g&gt;&lt;g class=&quot;c&quot; style=&quot;animation-delay:1.1s&quot;&gt;&lt;text x=&quot;320&quot; y=&quot;34&quot; class=&quot;y&quot;&gt;2024&lt;/text&gt;&lt;circle cx=&quot;320&quot; cy=&quot;62&quot; r=&quot;10&quot; fill=&quot;#b06842&quot;/&gt;&lt;text x=&quot;320&quot; y=&quot;104&quot; class=&quot;l&quot;&gt;Won MEMA Startup&lt;/text&gt;&lt;text x=&quot;320&quot; y=&quot;134&quot; class=&quot;l&quot;&gt;Challenge&lt;/text&gt;&lt;circle cx=&quot;320&quot; cy=&quot;62&quot; r=&quot;10&quot; fill=&quot;none&quot; stroke=&quot;#d08a55&quot; stroke-width=&quot;2&quot; opacity=&quot;0&quot;&gt;&lt;animate attributeName=&quot;r&quot; values=&quot;10;24&quot; dur=&quot;3s&quot; begin=&quot;4s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;animate attributeName=&quot;opacity&quot; values=&quot;.9;0&quot; dur=&quot;3s&quot; begin=&quot;4s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;/circle&gt;&lt;/g&gt;&lt;g class=&quot;c&quot; style=&quot;animation-delay:1.7s&quot;&gt;&lt;text x=&quot;530&quot; y=&quot;34&quot; class=&quot;y&quot;&gt;2025&lt;/text&gt;&lt;circle cx=&quot;530&quot; cy=&quot;62&quot; r=&quot;10&quot; fill=&quot;#b06842&quot;/&gt;&lt;text x=&quot;530&quot; y=&quot;104&quot; class=&quot;l&quot;&gt;MEMA Innovation&lt;/text&gt;&lt;text x=&quot;530&quot; y=&quot;134&quot; class=&quot;l&quot;&gt;Award&lt;/text&gt;&lt;circle cx=&quot;530&quot; cy=&quot;62&quot; r=&quot;10&quot; fill=&quot;none&quot; stroke=&quot;#d08a55&quot; stroke-width=&quot;2&quot; opacity=&quot;0&quot;&gt;&lt;animate attributeName=&quot;r&quot; values=&quot;10;24&quot; dur=&quot;3s&quot; begin=&quot;5s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;animate attributeName=&quot;opacity&quot; values=&quot;.9;0&quot; dur=&quot;3s&quot; begin=&quot;5s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;/circle&gt;&lt;/g&gt;&lt;/svg&gt;&lt;/body&gt;&lt;/html&gt;" sandbox="allow-scripts" scrolling="no" style="border:0;background:transparent;position:absolute; top:699px; left:128px; width:640px; height:160px"></iframe>
+  <p class="eyebrow rise">Team</p>
+  <h2 class="rise d1">Industry expertise and trust build a foundation for scale.</h2>
+  <div class="row rise d2" style="gap:40px; align-items:flex-start">
+    <div style="width:640px; flex:0 0 auto; display:flex; flex-direction:column; gap:24px"><img src="img/3f3934844c11bca6849d13b19c91ec44.jpg" alt="On stage at the Auto Care Association 4 Under 40 Impact Award" style="width:640px; height:360px; object-fit:cover; border-radius:16px"><div style="height:160px"></div></div>
+    <div style="flex:1; display:flex; flex-direction:column; gap:12px">
+      <div class="card" style="flex-direction:row; gap:24px; align-items:center; padding:24px 32px"><img src="img/1c8bd29ba92a4d051c08b38efc448664.jpg" alt="Lauren McCullough" style="width:104px; height:104px; flex:0 0 auto; border-radius:52px; object-fit:cover"><div style="display:flex; flex-direction:column; gap:6px"><h3>Lauren McCullough, co-founder and CEO</h3><p class="text">15 years in startups as an operator and growth advisor. Former VP of Growth at an aftermarket software company.</p></div></div>
+      <div class="card" style="flex-direction:row; gap:24px; align-items:center; padding:24px 32px"><img src="img/4067a34e2ca7627a1d9b1b0cdcd41bdb.jpg" alt="Harry Park" style="width:104px; height:104px; flex:0 0 auto; border-radius:52px; object-fit:cover"><div style="display:flex; flex-direction:column; gap:6px"><h3>Harry Park, co-founder and CTO</h3><p class="text">25 years building software in and with startups. Architect of the Tromml platform.</p></div></div>
+      <div class="row" style="flex-wrap:wrap; gap:8px"><p class="chip" style="padding:4px 16px">Auto Care 4 Under 40</p><p class="chip" style="padding:4px 16px">Women in Auto Care Woman of Excellence</p><p class="chip" style="padding:4px 16px">VIPAR preferred technology partner</p><p class="chip" style="padding:4px 16px">Keynotes at CVSN and HDAW</p><p class="chip" style="padding:4px 16px">AI speaker at AAPEX, SEMA, Auto Care and MEMA</p></div>
+      <p class="text" style="color:#e8c9ad;font-size:26px;transform:translate(0, -1px)">Our founding team has rich startup and aftermarket experience, and is positioned as one of the top AI voices in the industry.</p>
+      <p class="text" style="font-size:26px">Backed by Techstars, NC IDEA, Tweener Fund and industry angels.</p>
+    </div>
+  </div>
+  <img class="logo" src="img/b55f35f3a5489a1a047724c0e59065ac.png" alt="Tromml">
+  <p class="pnum">12 / 13</p>
+  
+</section>
+
+<section id="ask" data-transition="fade" style="gap:26px">
+<p class="eyebrow rise">The raise</p>
+<h2 class="rise d1">We’re raising $1M to scale Minecart to $1M+ in ARR and prove the network pull.</h2>
+<p class="body rise d1" style="color:#d08a55; font-weight:700; margin-top:-8px">We’re looking for a lead investor.</p>
+<p class="text rise d2" style="color:#8494a7; margin-bottom:-16px">What this round proves</p>
+<div class="row rise d2">
+<div class="card" style="gap:8px"><p class="num">Land</p><p class="text" style="font-size:26px">More rep agencies, distributors and suppliers on Minecart, toward $1M in ARR.</p></div>
+<div class="card" style="gap:8px"><p class="num">Expand</p><p class="text" style="font-size:26px">Accounts grow from the first reps to every rep, up the ACV ladder.</p></div>
+<div class="card hot" style="gap:8px"><p class="num">Connect</p><p class="text" style="font-size:26px">Agencies we land introduce us to their suppliers, the way Kunzman did.</p></div>
+</div>
+<div class="row rise d3" style="gap:48px; align-items:center">
+<p class="text" style="color:#8494a7; width:220px; flex:0 0 auto">Use of funds</p>
+<p class="text" style="font-size:26px">Sales and marketing</p>
+<p class="text" style="font-size:26px">Customer success</p>
+<p class="text" style="font-size:26px">Product and engineering</p>
+<p class="tag pilot" style="align-self:center; margin-left:auto">Runway 12 to 18 months</p>
+</div>
+<div class="proof rise d4" style="margin-top:auto"><p class="body" style="color:#e8edf3">At $1M in ARR, we raise the next round to continue scaling and begin to license the aftermarket-trained AI models to support all additional agentic operations.</p></div>
+<img class="logo" src="img/b55f35f3a5489a1a047724c0e59065ac.png" alt="Tromml">
+<p class="pnum" id="e3-7c6olu">13 / 13</p>
+
+</section>
+
+</div>
+<div id="nav"><button id="prev" aria-label="Previous slide">&larr;</button><span id="count"></span><button id="next" aria-label="Next slide">&rarr;</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`;}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('count').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){show(i+1);e.preventDefault()}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){show(i-1);e.preventDefault()}if(e.key==='Home')show(0);if(e.key==='End')show(S.length-1)});
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)show(i+(d<0?1:-1));tx=null});
+fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
